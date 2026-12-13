@@ -17,10 +17,9 @@ DATA = os.path.join(HERE, "data")
 RES = os.path.join(HERE, "results")
 FIG = os.path.join(HERE, "figures")
 
-# University of Jeddah logo blues (dark, light) and two helpers
-DARK, SKY, BLUE, PALE_GREY = "#074D67", "#84CEEB", "#1B93C7", "#B9CBD4"
-HUB_COLORS = {"Dammam": DARK, "Jeddah": BLUE, "Jubail": SKY,
-              "KAEC": "#9AAEB9"}
+NAVY, TEAL, GREY, ORANGE = "#1f4e79", "#2a9d8f", "#8a97a6", "#e07a3f"
+HUB_COLORS = {"Dammam": NAVY, "Jeddah": TEAL, "Jubail": ORANGE,
+              "KAEC": "#8e5ea2"}
 LABEL_SHIFT = {"Jeddah": (-2.3, -0.9), "Makkah": (-0.2, -1.0),
                "Taif": (0.35, -0.1), "Dammam": (0.45, -0.35),
                "Hofuf": (0.35, -0.6), "Riyadh": (-2.3, -0.95)}
@@ -87,8 +86,8 @@ def fig_gap():
     """Gap to the optimum for each approximate method and scenario."""
     rows = read(RES, "results.csv")
     scenarios = list(dict.fromkeys(r["scenario"] for r in rows))
-    methods = [("North-West Corner", PALE_GREY), ("VAM", SKY),
-               ("Least Cost", BLUE), ("Simulated annealing", DARK)]
+    methods = [("North-West Corner", GREY), ("VAM", ORANGE),
+               ("Least Cost", TEAL), ("Simulated annealing", NAVY)]
     fig, ax = plt.subplots(figsize=(5.2, 2.7))
     width = 0.2
     for k, (method, color) in enumerate(methods):
@@ -119,16 +118,16 @@ def fig_sa_budget():
     iters = [int(r["iters"]) for r in rows]
     fig, ax = plt.subplots(figsize=(5.2, 2.5))
     ax.plot(iters, [float(r["gap_worst"]) for r in rows], "o--",
-            color=SKY, label="Worst of 30 runs", markersize=4)
+            color=ORANGE, label="Worst of 30 runs", markersize=4)
     ax.plot(iters, [float(r["gap_mean"]) for r in rows], "o-",
-            color=DARK, label="Mean of 30 runs", markersize=4)
+            color=NAVY, label="Mean of 30 runs", markersize=4)
     for r in rows:
         ax.annotate(f"{float(r['gap_mean']):.2f}",
                     (int(r["iters"]), float(r["gap_mean"])),
                     textcoords="offset points", fontsize=7,
                     xytext=(9, 9) if r["iters"] == "3000" else (0, 8),
                     ha="left" if r["iters"] == "3000" else "center",
-                    color=DARK)
+                    color=NAVY)
     ax.set_xscale("log")
     ax.set_xlabel("Simulated annealing iterations")
     ax.set_ylabel("Cost above optimum (%)")

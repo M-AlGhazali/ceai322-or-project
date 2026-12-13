@@ -4,69 +4,51 @@
 <meta charset="utf-8">
 <title>Trucking Imported Containers from Saudi Ports to Cities</title>
 <style>
-  @page { size: Letter; margin: 17mm 17mm 19mm 17mm;
-          @bottom-center { content: counter(page); font-family: "Poppins", "Segoe UI", sans-serif; font-size: 8pt; color: #5F7280; } }
-  :root { --dark: #074D67; --blue: #1B93C7; --sky: #84CEEB; --pale: #EEF8FC; --line: #C9DDE7; --grey: #5F7280; }
+  @page { size: Letter; margin: 19mm 17mm 20mm 17mm;
+          @bottom-center { content: counter(page); font-family: "Palatino Linotype", serif; font-size: 8.5pt; } }
   * { box-sizing: border-box; }
   body { font-family: "Linux Libertine", "Libertinus Serif", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-         font-size: 9.2pt; line-height: 1.26; color: #111; margin: 0; }
-  .sans { font-family: "Poppins", "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+         font-size: 9.2pt; line-height: 1.25; color: #000; margin: 0; }
 
   /* title block */
-  header.top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 3mm;
-               border-bottom: 1.6pt solid var(--dark); }
-  header.top img { height: 19mm; }
-  header.top .where { text-align: right; font-size: 8.2pt; line-height: 1.45; color: var(--grey); }
-  header.top .where b { color: var(--dark); font-weight: 600; }
-  h1 { font-family: "Poppins", "Segoe UI", sans-serif; font-size: 17pt; line-height: 1.22; font-weight: 700;
-       color: var(--dark); margin: 5mm 0 1.2mm 0; }
-  h1 span { color: var(--blue); }
-  .subtitle { font-family: "Poppins", "Segoe UI", sans-serif; font-size: 10pt; color: var(--grey); margin-bottom: 4mm; }
-  .authors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; padding: 2.6mm 0;
-             border-top: 0.6pt solid var(--line); border-bottom: 0.6pt solid var(--line); margin-bottom: 4mm;
-             font-family: "Poppins", "Segoe UI", sans-serif; }
-  .authors b { display: block; font-size: 9pt; font-weight: 600; color: var(--dark); }
-  .authors span { display: block; font-size: 7.6pt; color: var(--grey); line-height: 1.4; }
-  .authors span.part { color: var(--blue); }
-  .abstract { background: var(--pale); border-left: 2.4pt solid var(--sky); padding: 3mm 4mm; margin-bottom: 5mm;
-              text-align: justify; }
-  .abstract h2 { margin-top: 0; }
-  .abstract .kw { margin-top: 1.6mm; font-size: 8.6pt; color: var(--grey); }
-  .abstract .kw b { color: var(--dark); font-family: "Poppins", "Segoe UI", sans-serif; font-weight: 600; font-size: 8pt; }
+  h1 { font-family: "Linux Biolinum", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 16.5pt;
+       line-height: 1.2; font-weight: 700; text-align: center; margin: 0 0 2mm 0; }
+  .course { text-align: center; font-size: 9.2pt; margin-bottom: 4mm; }
+  .authors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; text-align: center; margin-bottom: 5mm; }
+  .authors b { display: block; font-size: 9.8pt; font-weight: 400; }
+  .authors span { display: block; font-size: 8.4pt; line-height: 1.3; }
+  .authors span.part { font-style: italic; }
+  .abstract { text-align: justify; margin-bottom: 4mm; padding-bottom: 3mm; border-bottom: 0.5pt solid #000; }
+  .abstract .kw { margin-top: 1.8mm; }
+  .abstract .kw b { font-size: 9.4pt; letter-spacing: 0.02em; margin-right: 2mm; }
 
   /* body */
   .cols { column-count: 2; column-gap: 8mm; text-align: justify; hyphens: auto; }
-  h2 { font-family: "Poppins", "Segoe UI", sans-serif; font-size: 9.6pt; font-weight: 700; color: var(--dark);
-       margin: 4mm 0 1.3mm 0; padding-bottom: 0.8mm; border-bottom: 0.6pt solid var(--line);
-       letter-spacing: 0.01em; break-after: avoid; text-align: left; }
-  h2 .n { display: inline-block; width: 6mm; color: var(--blue); }
-  h3 { font-family: "Poppins", "Segoe UI", sans-serif; font-size: 8.7pt; font-weight: 600; color: var(--dark);
-       margin: 2.6mm 0 0.8mm 0; break-after: avoid; text-align: left; }
-  h3 .n { display: inline-block; width: 7mm; color: var(--blue); }
+  h2 { font-size: 10pt; font-weight: 700; margin: 3.4mm 0 1.2mm 0; text-transform: uppercase;
+       letter-spacing: 0.02em; break-after: avoid; text-align: left; }
+  h2 .n, h3 .n { display: inline-block; width: 7mm; }
+  h3 { font-size: 9.6pt; font-weight: 700; margin: 2.4mm 0 0.8mm 0; break-after: avoid; text-align: left; }
   h2.plain { margin-top: 0; }
+  .cols > h2:first-child { margin-top: 0; }
   p { margin: 0; text-indent: 3.5mm; orphans: 2; widows: 2; }
   h2 + p, h3 + p, .eq + p, figure + p, table + p, p.first { text-indent: 0; }
   .eq { display: flex; align-items: center; margin: 1.6mm 0; }
   .eq math { flex: 1; text-align: center; font-size: 10pt; }
-  .eq .no { width: 8mm; text-align: right; color: var(--grey); }
+  .eq .no { width: 8mm; text-align: right; }
   math { font-family: "Cambria Math", "STIX Two Math", serif; }
-  figure { margin: 3mm 0 3mm 0; break-inside: avoid; }
+  figure { margin: 2.8mm 0 2.8mm 0; break-inside: avoid; }
   figure img { width: 100%; display: block; }
-  figcaption, caption { font-family: "Poppins", "Segoe UI", sans-serif; font-size: 7.4pt; font-weight: 400;
-                        text-align: left; line-height: 1.35; color: var(--grey); }
-  figcaption b, caption b { color: var(--dark); font-weight: 600; }
-  figcaption { margin-top: 1.4mm; }
-  table { border-collapse: collapse; width: 100%; margin: 3mm 0 3.2mm 0; font-size: 8.2pt; break-inside: avoid;
+  figcaption, caption { font-size: 8.6pt; font-weight: 700; text-align: left; line-height: 1.25; }
+  figcaption { margin-top: 1.2mm; }
+  table { border-collapse: collapse; width: 100%; margin: 2.6mm 0 3mm 0; font-size: 8.2pt; break-inside: avoid;
           font-variant-numeric: tabular-nums; }
-  caption { caption-side: top; margin-bottom: 1.4mm; }
-  th, td { padding: 0.7mm 1mm; text-align: right; white-space: nowrap; }
+  caption { caption-side: top; margin-bottom: 1.2mm; }
+  th, td { padding: 0.55mm 0.9mm; text-align: right; white-space: nowrap; }
   th:first-child, td:first-child { text-align: left; }
-  thead tr { background: var(--pale); border-top: 1pt solid var(--dark); border-bottom: 0.5pt solid var(--dark); }
-  thead th { font-family: "Poppins", "Segoe UI", sans-serif; font-size: 7.2pt; font-weight: 600; color: var(--dark); }
-  tbody tr { border-bottom: 0.4pt solid var(--line); }
-  tbody tr:last-child { border-bottom: 1pt solid var(--dark); }
-  tr.sep td { border-top: 0.5pt solid var(--dark); font-weight: 700; }
-  td.best { color: var(--blue); font-weight: 700; }
+  thead tr { border-top: 0.9pt solid #000; border-bottom: 0.5pt solid #000; }
+  tbody tr:last-child { border-bottom: 0.9pt solid #000; }
+  th { font-weight: 400; }
+  tr.sep td { border-top: 0.5pt solid #000; }
   .refs { font-size: 7.6pt; line-height: 1.2; text-align: left; hyphens: none; padding-left: 0; margin: 0; list-style: none; }
   .refs li { margin-bottom: 0.7mm; padding-left: 6mm; text-indent: -6mm; overflow-wrap: anywhere; }
   code { font-family: Consolas, "Courier New", monospace; font-size: 8.1pt; }
@@ -74,13 +56,8 @@
 </head>
 <body>
 
-<header class="top">
-  <img src="../slides/assets/uj_logo.png" alt="University of Jeddah">
-  <div class="where sans"><b>University of Jeddah</b><br>College of Computer Science and Engineering<br>CEAI 322 Introduction to Operations Research and Optimization<br>Course Project · Fall 2026</div>
-</header>
-
-<h1>Trucking Imported Containers from <span>Saudi Ports to Cities</span></h1>
-<div class="subtitle">Exact and approximate solutions of a transportation problem</div>
+<h1>Trucking Imported Containers from Saudi Ports to Cities:<br>Exact and Approximate Solutions of a Transportation Problem</h1>
+<div class="course">CEAI 322 Introduction to Operations Research and Optimization · Course Project · Fall 2026<br>College of Computer Science and Engineering, University of Jeddah</div>
 
 <div class="authors">
   <div><b>Khalid AlAmoudi</b><span>2445931</span><span class="part">Problem and data</span></div>
@@ -92,7 +69,7 @@
 <div class="abstract">
 <h2 class="plain">Abstract</h2>
 <p>We plan one week of container trucking from four Saudi sea ports to the country’s largest cities at the lowest total cost. Supply is each port’s 2025 import volume, demand follows the 2022 census population, and costs follow real road distances. We solved the model exactly with linear programming and approximately with the North-West Corner, Least Cost and Vogel methods and with simulated annealing. For four ports and ten cities the optimal plan costs 95.8 million SAR per week. Least Cost matched it, Vogel’s method was 4.0% above it, and North-West Corner was 111% above it. Simulated annealing reached the optimum in all 30 runs but took about 100 times longer than the exact solver. With 20 cities it reached the optimum in 7 of 30 runs.</p>
-<div class="kw"><b>KEYWORDS</b> &nbsp; transportation problem · linear programming · simulated annealing</div>
+<div class="kw"><b>KEYWORDS</b> transportation problem, linear programming, simulated annealing</div>
 </div>
 
 <div class="cols">
@@ -108,7 +85,7 @@
 <p>Supply comes from the Maritime Transport Statistics 2025 of the General Authority for Statistics (GASTAT) [6]. We took the number of import containers at each port and divided it by 52 to obtain one week (Table 1). The four ports cover 99.8% of the national total. We left out Yanbu Commercial Port, which imported 105 TEU, and Riyadh Dry Port, whose containers arrive by rail from Dammam and are already counted there.</p>
 
 <table>
-<caption><b>Table 1:</b> Import containers at the four ports in 2025 [6] and the weekly supply used in the model.</caption>
+<caption>Table 1: Import containers at the four ports in 2025 [6] and the weekly supply used in the model.</caption>
 <thead><tr><th>Port</th><th>TEU in 2025</th><th>TEU per week</th></tr></thead>
 <tbody>
 <tr><td>King Abdulaziz Port, Dammam</td><td>1,930,085</td><td>37,117</td></tr>
@@ -123,7 +100,7 @@
 <p>Cost follows road distance. We computed the driving distance from every port to every city with the Open Source Routing Machine on OpenStreetMap roads [11]. We found no official trucking tariff. A Saudi freight forwarder gives 3,000 to 5,000 SAR as an example price for trucking a 20-foot container from Jeddah to Riyadh, about 950 km [2]. The midpoint gives 4.2 SAR per TEU per km, which we applied to all routes. This rate multiplies every cost equally, so it changes the total cost but not the best plan.</p>
 
 <table>
-<caption><b>Table 2:</b> The ten largest cities [3], their weekly need, and road distance from each port in km [11].</caption>
+<caption>Table 2: The ten largest cities [3], their weekly need, and road distance from each port in km [11].</caption>
 <thead><tr><th>City</th><th>Need</th><th>Dammam</th><th>Jeddah</th><th>Jubail</th><th>KAEC</th></tr></thead>
 <tbody>
 <tr><td>Riyadh</td><td>23,528</td><td>431</td><td>947</td><td>462</td><td>1,044</td></tr>
@@ -180,7 +157,7 @@
 
 <figure>
 <img src="../figures/fig_map_base.png" alt="Map of the optimal plan" style="width:90%;margin:0 auto">
-<figcaption><b>Figure 1:</b> Optimal weekly plan for the base case. Line width follows the number of containers on the route.</figcaption>
+<figcaption>Figure 1: Optimal weekly plan for the base case. Line width follows the number of containers on the route.</figcaption>
 </figure>
 
 <p>The western cities need more than the western ports hold. Jeddah, Makkah, Madinah and Taif need 27,432 TEU, and the Jeddah and King Abdullah ports hold 24,949. The optimal plan therefore sends 2,483 TEU from Dammam to Madinah over 1,243 km. Dammam also serves Khamis Mushait, although the Jeddah port is closer to it, because nearer cities use up the Jeddah supply.</p>
@@ -189,13 +166,13 @@
 <p>Table 3 and Figure 2 compare the approximate methods with the optimum. North-West Corner was 66% to 149% above the optimum in every case. Least Cost matched the optimum in the base and small cases. It was 3 SAR above it in the Hajj week and 0.63% above it with 20 cities.</p>
 
 <table style="font-size:7.7pt">
-<caption><b>Table 3:</b> Optimal weekly cost and gap of each approximate method (%). SA columns cover 30 runs; the last column counts runs that reached the optimum.</caption>
+<caption>Table 3: Optimal weekly cost and gap of each approximate method (%). SA columns cover 30 runs; the last column counts runs that reached the optimum.</caption>
 <thead><tr><th>Case</th><th>Optimum<br>(M SAR)</th><th>NWC</th><th>Least<br>Cost</th><th>VAM</th><th>SA<br>mean</th><th>SA<br>worst</th><th>SA<br>opt.</th></tr></thead>
 <tbody>
-<tr><td>Base (4 × 10)</td><td>95.83</td><td>111.1</td><td class="best">0.00</td><td>4.02</td><td class="best">0.000</td><td class="best">0.000</td><td>30</td></tr>
-<tr><td>Small (4 × 5)</td><td>84.14</td><td>66.3</td><td class="best">0.00</td><td class="best">0.00</td><td class="best">0.000</td><td class="best">0.000</td><td>30</td></tr>
+<tr><td>Base (4 × 10)</td><td>95.83</td><td>111.1</td><td>0.00</td><td>4.02</td><td>0.000</td><td>0.000</td><td>30</td></tr>
+<tr><td>Small (4 × 5)</td><td>84.14</td><td>66.3</td><td>0.00</td><td>0.00</td><td>0.000</td><td>0.000</td><td>30</td></tr>
 <tr><td>Large (4 × 20)</td><td>97.01</td><td>148.5</td><td>0.63</td><td>3.81</td><td>0.004</td><td>0.042</td><td>7</td></tr>
-<tr><td>Hajj week (4 × 10)</td><td>102.70</td><td>98.6</td><td class="best">0.00</td><td>6.08</td><td class="best">0.000</td><td class="best">0.000</td><td>30</td></tr>
+<tr><td>Hajj week (4 × 10)</td><td>102.70</td><td>98.6</td><td>0.00</td><td>6.08</td><td>0.000</td><td>0.000</td><td>30</td></tr>
 </tbody>
 </table>
 
@@ -203,7 +180,7 @@
 
 <figure>
 <img src="../figures/fig_gap.png" alt="Gap by method and case">
-<figcaption><b>Figure 2:</b> Cost above the optimum for each approximate method. The vertical axis is logarithmic; 0 marks a gap below 0.0005%.</figcaption>
+<figcaption>Figure 2: Cost above the optimum for each approximate method. The vertical axis is logarithmic; 0 marks a gap below 0.0005%.</figcaption>
 </figure>
 
 <p>Simulated annealing reached the optimum in all 30 runs of the three cases with 5 or 10 cities. With 20 cities it reached the optimum in 7 runs. Its mean gap was 0.004% and its worst run was 0.042% above the optimum, about 41,000 SAR per week.</p>
@@ -212,7 +189,7 @@
 <p>All methods finished in a fraction of a second (Table 4). The three starting rules took less than one millisecond. The exact solver took about 1.5 ms. Simulated annealing took about 150 ms for 50,000 iterations, about 100 times longer than the exact solver. Its time depends on the number of iterations and stayed the same from 5 to 20 cities.</p>
 
 <table>
-<caption><b>Table 4:</b> Median running time in milliseconds.</caption>
+<caption>Table 4: Median running time in milliseconds.</caption>
 <thead><tr><th>Method</th><th>Small</th><th>Base</th><th>Large</th></tr></thead>
 <tbody>
 <tr><td>North-West Corner</td><td>0.005</td><td>0.007</td><td>0.011</td></tr>
@@ -227,8 +204,8 @@
 <p>The result of simulated annealing depends on its iteration budget (Figure 3). With 1,000 iterations the mean gap on the base case was 3.2% and the worst of 30 runs was 18.6% above the optimum. With 3,000 iterations the mean fell to 0.2%. From 30,000 iterations every run reached the optimum.</p>
 
 <figure>
-<img src="../figures/fig_sa_budget.png" alt="SA gap against iterations" style="width:90%;margin:0 auto">
-<figcaption><b>Figure 3:</b> Gap of simulated annealing on the base case against the number of iterations, 30 runs per point.</figcaption>
+<img src="../figures/fig_sa_budget.png" alt="SA gap against iterations" style="width:78%;margin:0 auto">
+<figcaption>Figure 3: Gap of simulated annealing on the base case against the number of iterations, 30 runs per point.</figcaption>
 </figure>
 
 <h3><span class="n">4.5</span>Hajj week</h3>
@@ -247,7 +224,7 @@
 <p>We formulated the trucking of import containers from four Saudi ports to the largest cities as a transportation problem using published data. Linear programming gave the optimal plan, 95.83 million SAR per week for ten cities, in about 1.5 ms. Least Cost came within 0.63% in every case, VAM within 6.1%, and simulated annealing within 0.05% at about 100 times the running time.</p>
 <p>Three improvements would make the study more realistic. The first is a fixed charge per route or per truck, which would make the problem hard for exact methods and give simulated annealing a fair test. The second is the rail link through Riyadh Dry Port as a transshipment node. The third is a demand estimate based on trade data by region.</p>
 
-<h2>References</h2>
+<h2 style="margin-top:3.8mm">References</h2>
 <ol class="refs">
 <li>[1] A. N. Balaji, J. Mukund Nilakantan, I. Nielsen, N. Jawahar, and S. G. Ponnambalam. 2019. Solving fixed charge transportation problem with truck load constraint using metaheuristics. <i>Annals of Operations Research</i> 273, 1–2 (2019), 207–236. https://doi.org/10.1007/s10479-017-2692-z</li>
 <li>[2] BAFCO International. 2026. Web article on freight forwarding costs in Saudi Arabia (16 July 2026). https://www.bafcointl.com/freight-forwarding-cost-saudi-arabia</li>

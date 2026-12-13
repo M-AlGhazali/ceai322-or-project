@@ -18,7 +18,7 @@ University of Jeddah, College of Computer Science and Engineering.
 | File | What it is |
 |---|---|
 | `CEAI322_Project_Report.pdf` | The report (4 pages) |
-| `CEAI322_Project_Slides.pptx` | The presentation (9 slides, with speaker notes) |
+| `CEAI322_Project_Slides.pptx` | The presentation (10 slides, with speaker notes) |
 | `transport.py` | The five methods |
 | `test_course_examples.py` | Checks the methods on the three worked examples from the course slides |
 | `experiments.py` | Builds the four cases from `data/` and writes the tables in `results/` |

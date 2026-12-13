@@ -1,16 +1,18 @@
 """
-CEAI 322 course project - builds the 9-slide presentation.
+CEAI 322 course project - builds the 10-slide presentation.
 
 Run from the project folder:  python slides/build_slides.py
 Needs python-pptx, Pillow, Matplotlib and the Poppins font.
 
 Design: white slides, University of Jeddah logo and blues, large type,
 thin divider lines, and photos cut into slanted panels that echo the
-three sails of the logo.
+three sails of the logo. The map on slide 6 is drawn by figures.py, the
+same code that draws it for the report.
 """
 
 import csv
 import os
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
@@ -30,6 +32,9 @@ DATA = os.path.join(ROOT, "data")
 RES = os.path.join(ROOT, "results")
 OUT = os.path.join(ROOT, "CEAI322_Project_Slides.pptx")
 os.makedirs(ASSETS, exist_ok=True)
+
+sys.path.insert(0, ROOT)
+import figures  # noqa: E402  (the report's figure code; sets its own style)
 
 # University of Jeddah logo colours, plus two helpers
 DARK_HEX, SKY_HEX, BLUE_HEX, GREY_HEX = "#074D67", "#84CEEB", "#1B93C7", "#5F7280"
@@ -134,57 +139,15 @@ def read(folder, name):
 
 
 def chart_map():
-    """Ports, cities and the optimal weekly flows (no axes)."""
-    out = os.path.join(ASSETS, "chart_map.png")
-    colors = {"Dammam": DARK_HEX, "Jeddah": BLUE_HEX, "Jubail": SKY_HEX,
-              "KAEC": "#9AAEB9"}
-    ports = {p["hub"]: p for p in read(DATA, "ports_raw.csv")}
-    port_key = {"Dammam": "King Abdulaziz Port",
-                "Jeddah": "Jeddah Islamic Port",
-                "Jubail": "Jubail Commercial Port",
-                "KAEC": "King Abdullah Port"}
-    cities = {c["city"].split(" (")[0]: c for c in read(DATA, "cities.csv")}
-    shift = {"Jeddah": (-0.3, -1.05, "right"), "Makkah": (0.25, -1.0, "left"),
-             "Taif": (0.45, -0.1, "left"), "Dammam": (0.5, -0.45, "left"),
-             "Hofuf": (0.4, -0.75, "left"), "Riyadh": (-0.4, -1.0, "right"),
-             "Khamis Mushait": (0.5, -0.2, "left"),
-             "Buraydah": (-0.3, 0.4, "right"), "Madinah": (-0.45, 0.1, "right"),
-             "Tabuk": (0.1, 0.45, "left")}
-    plan = read(RES, "plan_base.csv")
-
-    fig, ax = plt.subplots(figsize=(6.0, 4.6))
-    for row in plan:
-        if row["hub"] == "demand":
-            continue
-        p = ports[port_key[row["hub"]]]
-        hx, hy = float(p["lon"]), float(p["lat"])
-        for city, c in cities.items():
-            flow = float(row.get(city, 0) or 0)
-            if flow > 0:
-                ax.plot([hx, float(c["lon"])], [hy, float(c["lat"])],
-                        color=colors[row["hub"]], alpha=0.9,
-                        solid_capstyle="round", zorder=1,
-                        linewidth=1.0 + 9 * flow / 23528)
-        ax.scatter(hx, hy, marker="s", s=120, color=colors[row["hub"]],
-                   edgecolor="white", linewidth=1.4, zorder=3,
-                   label=f"{row['hub']} port")
-    for city in plan[0]:
-        if city in cities:
-            x, y = float(cities[city]["lon"]), float(cities[city]["lat"])
-            ax.scatter(x, y, s=34, color="white", edgecolor=DARK_HEX,
-                       linewidth=1.5, zorder=4)
-            dx, dy, ha = shift.get(city, (0.35, 0.3, "left"))
-            ax.text(x + dx, y + dy, city, fontsize=10.5, color=DARK_HEX,
-                    ha=ha)
-    ax.set_aspect(1.1)
-    ax.set_xlim(35.0, 54.2)
-    ax.set_ylim(15.6, 29.6)
-    ax.axis("off")
-    ax.legend(fontsize=9.5, frameon=False, loc="lower center", ncol=4,
-              labelcolor=GREY_HEX, columnspacing=1.2, handletextpad=0.3)
-    fig.savefig(out, transparent=True)
-    plt.close(fig)
-    return out
+    """The map from the report (figures.fig_map), in the slide colours."""
+    figures.FIG = ASSETS
+    figures.HUB_COLORS = {"Dammam": DARK_HEX, "Jeddah": BLUE_HEX,
+                          "Jubail": SKY_HEX, "KAEC": "#9AAEB9"}
+    with plt.rc_context({"font.size": 9, "axes.edgecolor": "#555555",
+                         "axes.labelcolor": "#222222",
+                         "xtick.color": "#444444", "ytick.color": "#444444"}):
+        figures.fig_map("plan_base.csv", "chart_map.png")
+    return os.path.join(ASSETS, "chart_map.png")
 
 
 def chart_gap():
@@ -400,7 +363,7 @@ s = new_slide(
     "assignment sends trucks across the country. We look for the plan "
     "with the lowest weekly trucking cost. Source: GASTAT Maritime "
     "Transport Statistics 2025; road distances from OpenStreetMap.")
-picture(s, sail("truck_a.jpg", "sail_truck.png", 900, 1000, (0.6, 0.5)),
+picture(s, sail("truck_c.jpg", "sail_truck.png", 900, 1000, (0.3, 0.52)),
         9.15, 1.25, h=3.75)
 title(s, [("The problem", DARK)])
 text(s, LEFT, 2.45, 8.2, 1.5, [
@@ -431,8 +394,6 @@ s = new_slide(
     "a forwarder's example of 3,000 to 5,000 SAR for Jeddah to Riyadh, "
     "950 km, which gives 4.2 SAR per container-km. The price multiplies "
     "every route equally, so it changes the total cost but not the plan.")
-picture(s, sail("container_yard.jpg", "sail_yard.png", 800, 1150,
-                (0.78, 0.5)), 9.5, 1.55, h=4.75)
 title(s, [("Real data ", DARK), ("behind the model", BLUE)])
 rows(s, [
     ("Supply", "4 ports, 63,927 containers a week",
@@ -443,7 +404,7 @@ rows(s, [
      "OpenStreetMap road router"),
     ("Price", "4.2 SAR per container per km",
      "Freight forwarder example, Jeddah to Riyadh  ·  our assumption"),
-], y=2.55, w=8.25, label_w=2.3, row_h=0.98)
+], y=2.55, label_w=2.6, row_h=0.98)
 
 # --------------------------------------------------------------------------
 # 4  Model
@@ -536,7 +497,7 @@ s = new_slide(
     "Dammam sends 2,483 to Madinah over 1,243 km. In a Hajj week Makkah's "
     "need rises from 8,106 to 12,664 and the optimal cost rises by 7.2%. "
     "On the map, line width follows the number of containers.")
-picture(s, chart_map(), 6.95, 1.8, h=4.35)
+picture(s, chart_map(), 7.1, 1.75, w=5.35)
 title(s, [("The best weekly plan", DARK)])
 text(s, LEFT, 2.4, 6.3, 1.2, [
     [("95.83 million SAR", {"color": BLUE, "font": BOLD,
@@ -610,8 +571,6 @@ s = new_slide(
     "population share, one price per km, no rail link, no port capacity. "
     "Future work: fixed charge, the rail link through Riyadh Dry Port, and "
     "demand from trade data.")
-picture(s, sail("port_ship.jpg", "sail_ship.png", 800, 1150, (0.72, 0.6)),
-        9.5, 1.55, h=4.75)
 title(s, [("Conclusion", DARK)])
 rows(s, [
     ("Exact wins", "Proven best plan in under 2 ms, no tuning",
@@ -622,7 +581,31 @@ rows(s, [
      "Its move still works when costs are not linear"),
     ("Next", "A fixed fee per route, the Riyadh rail link",
      "And demand from real trade data"),
-], y=2.5, w=8.25, label_w=2.5, row_h=0.98)
+], y=2.5, label_w=2.6, row_h=0.98)
+
+# --------------------------------------------------------------------------
+# 10  Thank you
+# --------------------------------------------------------------------------
+
+s = new_slide("Thank the audience and invite questions. Each member answers "
+              "questions about their own part.")
+text(s, LEFT, 1.75, RIGHT - LEFT, 1.0,
+     [[("Thank ", {"color": DARK}), ("you", {"color": BLUE})]],
+     size=46, font=BOLD)
+text(s, LEFT, 2.75, RIGHT - LEFT, 0.4, "Questions are welcome.", size=16)
+col_x = [LEFT, LEFT + 4.3, LEFT + 6.6]
+for x, head in zip(col_x, ["Team member", "ID", "Part"]):
+    text(s, x, 3.6, 4.0, 0.3, head, size=11.5)
+divider(s, 3.95, color=DARK, weight=0.02)
+for k, (name, sid, part) in enumerate(team):
+    top = 3.97 + k * 0.62
+    if k:
+        divider(s, top)
+    text(s, col_x[0], top, 4.2, 0.62, name, size=17, color=DARK, font=HEAD,
+         anchor=MSO_ANCHOR.MIDDLE)
+    text(s, col_x[1], top, 2.2, 0.62, sid, size=15, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, col_x[2], top, RIGHT - col_x[2], 0.62, part, size=15, color=BLUE,
+         anchor=MSO_ANCHOR.MIDDLE)
 
 prs.save(OUT)
 print("Saved", OUT, "with", len(prs.slides), "slides")
