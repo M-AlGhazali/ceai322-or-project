@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trucking Imported Containers from Saudi Ports to Cities</title>
+<style>
+  @page { size: Letter; margin: 17mm 17mm 19mm 17mm;
+          @bottom-center { content: counter(page); font-family: "Poppins", "Segoe UI", sans-serif; font-size: 8pt; color: #5F7280; } }
+  :root { --dark: #074D67; --blue: #1B93C7; --sky: #84CEEB; --pale: #EEF8FC; --line: #C9DDE7; --grey: #5F7280; }
+  * { box-sizing: border-box; }
+  body { font-family: "Linux Libertine", "Libertinus Serif", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+         font-size: 9.2pt; line-height: 1.26; color: #111; margin: 0; }
+  .sans { font-family: "Poppins", "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+
+  /* title block */
+  header.top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 3mm;
+               border-bottom: 1.6pt solid var(--dark); }
+  header.top img { height: 19mm; }
+  header.top .where { text-align: right; font-size: 8.2pt; line-height: 1.45; color: var(--grey); }
+  header.top .where b { color: var(--dark); font-weight: 600; }
+  h1 { font-family: "Poppins", "Segoe UI", sans-serif; font-size: 17pt; line-height: 1.22; font-weight: 700;
+       color: var(--dark); margin: 5mm 0 1.2mm 0; }
+  h1 span { color: var(--blue); }
+  .subtitle { font-family: "Poppins", "Segoe UI", sans-serif; font-size: 10pt; color: var(--grey); margin-bottom: 4mm; }
+  .authors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; padding: 2.6mm 0;
+             border-top: 0.6pt solid var(--line); border-bottom: 0.6pt solid var(--line); margin-bottom: 4mm;
+             font-family: "Poppins", "Segoe UI", sans-serif; }
+  .authors b { display: block; font-size: 9pt; font-weight: 600; color: var(--dark); }
+  .authors span { display: block; font-size: 7.6pt; color: var(--grey); line-height: 1.4; }
+  .authors span.part { color: var(--blue); }
+  .abstract { background: var(--pale); border-left: 2.4pt solid var(--sky); padding: 3mm 4mm; margin-bottom: 5mm;
+              text-align: justify; }
+  .abstract h2 { margin-top: 0; }
+  .abstract .kw { margin-top: 1.6mm; font-size: 8.6pt; color: var(--grey); }
+  .abstract .kw b { color: var(--dark); font-family: "Poppins", "Segoe UI", sans-serif; font-weight: 600; font-size: 8pt; }
+
+  /* body */
+  .cols { column-count: 2; column-gap: 8mm; text-align: justify; hyphens: auto; }
+  h2 { font-family: "Poppins", "Segoe UI", sans-serif; font-size: 9.6pt; font-weight: 700; color: var(--dark);
+       margin: 4mm 0 1.3mm 0; padding-bottom: 0.8mm; border-bottom: 0.6pt solid var(--line);
+       letter-spacing: 0.01em; break-after: avoid; text-align: left; }
+  h2 .n { display: inline-block; width: 6mm; color: var(--blue); }
+  h3 { font-family: "Poppins", "Segoe UI", sans-serif; font-size: 8.7pt; font-weight: 600; color: var(--dark);
+       margin: 2.6mm 0 0.8mm 0; break-after: avoid; text-align: left; }
+  h3 .n { display: inline-block; width: 7mm; color: var(--blue); }
+  h2.plain { margin-top: 0; }
+  p { margin: 0; text-indent: 3.5mm; orphans: 2; widows: 2; }
+  h2 + p, h3 + p, .eq + p, figure + p, table + p, p.first { text-indent: 0; }
+  .eq { display: flex; align-items: center; margin: 1.6mm 0; }
+  .eq math { flex: 1; text-align: center; font-size: 10pt; }
+  .eq .no { width: 8mm; text-align: right; color: var(--grey); }
+  math { font-family: "Cambria Math", "STIX Two Math", serif; }
+  figure { margin: 3mm 0 3mm 0; break-inside: avoid; }
+  figure img { width: 100%; display: block; }
+  figcaption, caption { font-family: "Poppins", "Segoe UI", sans-serif; font-size: 7.4pt; font-weight: 400;
+                        text-align: left; line-height: 1.35; color: var(--grey); }
+  figcaption b, caption b { color: var(--dark); font-weight: 600; }
+  figcaption { margin-top: 1.4mm; }
+  table { border-collapse: collapse; width: 100%; margin: 3mm 0 3.2mm 0; font-size: 8.2pt; break-inside: avoid;
+          font-variant-numeric: tabular-nums; }
+  caption { caption-side: top; margin-bottom: 1.4mm; }
+  th, td { padding: 0.7mm 1mm; text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  thead tr { background: var(--pale); border-top: 1pt solid var(--dark); border-bottom: 0.5pt solid var(--dark); }
+  thead th { font-family: "Poppins", "Segoe UI", sans-serif; font-size: 7.2pt; font-weight: 600; color: var(--dark); }
+  tbody tr { border-bottom: 0.4pt solid var(--line); }
+  tbody tr:last-child { border-bottom: 1pt solid var(--dark); }
+  tr.sep td { border-top: 0.5pt solid var(--dark); font-weight: 700; }
+  td.best { color: var(--blue); font-weight: 700; }
+  .refs { font-size: 7.6pt; line-height: 1.2; text-align: left; hyphens: none; padding-left: 0; margin: 0; list-style: none; }
+  .refs li { margin-bottom: 0.7mm; padding-left: 6mm; text-indent: -6mm; overflow-wrap: anywhere; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.1pt; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <img src="../slides/assets/uj_logo.png" alt="University of Jeddah">
+  <div class="where sans"><b>University of Jeddah</b><br>College of Computer Science and Engineering<br>CEAI 322 Introduction to Operations Research and Optimization<br>Course Project · Fall 2026</div>
+</header>
+
+<h1>Trucking Imported Containers from <span>Saudi Ports to Cities</span></h1>
+<div class="subtitle">Exact and approximate solutions of a transportation problem</div>
+
+<div class="authors">
+  <div><b>Khalid AlAmoudi</b><span>2445931</span><span class="part">Problem and data</span></div>
+  <div><b>Ali Karzon</b><span>2445963</span><span class="part">Model and exact method</span></div>
+  <div><b>Muhannad AlGhazali</b><span>2445944</span><span class="part">Approximate methods and experiments</span></div>
+  <div><b>Osama AlSaadi</b><span>2445965</span><span class="part">Results and conclusion</span></div>
+</div>
+
+<div class="abstract">
+<h2 class="plain">Abstract</h2>
+<p>We plan one week of container trucking from four Saudi sea ports to the country’s largest cities at the lowest total cost. Supply is each port’s 2025 import volume, demand follows the 2022 census population, and costs follow real road distances. We solved the model exactly with linear programming and approximately with the North-West Corner, Least Cost and Vogel methods and with simulated annealing. For four ports and ten cities the optimal plan costs 95.8 million SAR per week. Least Cost matched it, Vogel’s method was 4.0% above it, and North-West Corner was 111% above it. Simulated annealing reached the optimum in all 30 runs but took about 100 times longer than the exact solver. With 20 cities it reached the optimum in 7 of 30 runs.</p>
+<div class="kw"><b>KEYWORDS</b> &nbsp; transportation problem · linear programming · simulated annealing</div>
+</div>
+
+<div class="cols">
+
+<h2><span class="n">1</span>Introduction</h2>
+<p>Saudi Arabia imported 3.33 million containers (twenty-foot equivalent units, TEU) by sea in 2025 [6]. Two ports received 95% of them: King Abdulaziz Port in Dammam (58%) and Jeddah Islamic Port (37%). The people who use these goods live across the country. Riyadh, the largest city, has no sea port. It lies 431 km by road from the Dammam port and 947 km from the Jeddah port.</p>
+<p>Each container therefore needs a long inland trip, and someone must decide which port serves which city. A poor assignment sends trucks across the country when a closer port has containers available. We ask which assignment gives the lowest total trucking cost for one week.</p>
+<p>This is the transportation problem, first stated by Hitchcock [7] and solved with the simplex method by Dantzig [4]. It is the subject of Chapter 3 of our course [13]. Reinfeld and Vogel [12] introduced the approximation method that carries Vogel’s name. Karagul and Sahin [9] compared starting methods of this kind on 24 test problems. Balaji et al. [1] applied simulated annealing and a genetic algorithm to a harder version in which every route used also pays a fixed charge.</p>
+<p>The project has two parts. We first formulate the problem from published Saudi data. We then solve it with one exact and four approximate methods and compare their cost, running time and stability on four cases.</p>
+
+<h2><span class="n">2</span>Problem formulation</h2>
+<h3><span class="n">2.1</span>Data</h3>
+<p>Supply comes from the Maritime Transport Statistics 2025 of the General Authority for Statistics (GASTAT) [6]. We took the number of import containers at each port and divided it by 52 to obtain one week (Table 1). The four ports cover 99.8% of the national total. We left out Yanbu Commercial Port, which imported 105 TEU, and Riyadh Dry Port, whose containers arrive by rail from Dammam and are already counted there.</p>
+
+<table>
+<caption><b>Table 1:</b> Import containers at the four ports in 2025 [6] and the weekly supply used in the model.</caption>
+<thead><tr><th>Port</th><th>TEU in 2025</th><th>TEU per week</th></tr></thead>
+<tbody>
+<tr><td>King Abdulaziz Port, Dammam</td><td>1,930,085</td><td>37,117</td></tr>
+<tr><td>Jeddah Islamic Port</td><td>1,229,446</td><td>23,643</td></tr>
+<tr><td>Jubail Commercial Port</td><td>96,786</td><td>1,861</td></tr>
+<tr><td>King Abdullah Port (KAEC)</td><td>67,889</td><td>1,306</td></tr>
+<tr class="sep"><td>Total</td><td>3,324,206</td><td>63,927</td></tr>
+</tbody>
+</table>
+
+<p>Demand follows the 2022 census [3]. We assumed that a city’s need for imported containers is proportional to its population, and we divided the weekly supply among the cities in that proportion. The ten largest cities have 18.8 million residents (Table 2).</p>
+<p>Cost follows road distance. We computed the driving distance from every port to every city with the Open Source Routing Machine on OpenStreetMap roads [11]. We found no official trucking tariff. A Saudi freight forwarder gives 3,000 to 5,000 SAR as an example price for trucking a 20-foot container from Jeddah to Riyadh, about 950 km [2]. The midpoint gives 4.2 SAR per TEU per km, which we applied to all routes. This rate multiplies every cost equally, so it changes the total cost but not the best plan.</p>
+
+<table>
+<caption><b>Table 2:</b> The ten largest cities [3], their weekly need, and road distance from each port in km [11].</caption>
+<thead><tr><th>City</th><th>Need</th><th>Dammam</th><th>Jeddah</th><th>Jubail</th><th>KAEC</th></tr></thead>
+<tbody>
+<tr><td>Riyadh</td><td>23,528</td><td>431</td><td>947</td><td>462</td><td>1,044</td></tr>
+<tr><td>Jeddah</td><td>12,616</td><td>1,375</td><td>9</td><td>1,406</td><td>130</td></tr>
+<tr><td>Makkah</td><td>8,106</td><td>1,296</td><td>81</td><td>1,326</td><td>186</td></tr>
+<tr><td>Madinah</td><td>4,796</td><td>1,243</td><td>414</td><td>1,274</td><td>337</td></tr>
+<tr><td>Dammam</td><td>4,710</td><td>16</td><td>1,355</td><td>86</td><td>1,557</td></tr>
+<tr><td>Hofuf</td><td>2,479</td><td>162</td><td>1,268</td><td>227</td><td>1,469</td></tr>
+<tr><td>Tabuk</td><td>2,019</td><td>1,763</td><td>997</td><td>1,597</td><td>880</td></tr>
+<tr><td>Buraydah</td><td>1,941</td><td>764</td><td>905</td><td>794</td><td>827</td></tr>
+<tr><td>Taif</td><td>1,914</td><td>1,213</td><td>165</td><td>1,244</td><td>270</td></tr>
+<tr><td>Khamis Mushait</td><td>1,818</td><td>1,342</td><td>703</td><td>1,373</td><td>832</td></tr>
+</tbody>
+</table>
+
+<h3><span class="n">2.2</span>Mathematical model</h3>
+<p>Let <i>i</i> = 1, …, <i>m</i> index the ports and <i>j</i> = 1, …, <i>n</i> the cities. Port <i>i</i> has <i>s<sub>i</sub></i> containers, city <i>j</i> needs <i>d<sub>j</sub></i>, and one container from <i>i</i> to <i>j</i> costs <i>c<sub>ij</sub></i> SAR. The decision variable <i>x<sub>ij</sub></i> is the number of containers trucked from port <i>i</i> to city <i>j</i> in the week. We minimize the total cost</p>
+
+<div class="eq"><math display="block"><mrow><mi>min</mi><mspace width="0.4em"/><mi>Z</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math><span class="no">(1)</span></div>
+
+<p>subject to</p>
+
+<div class="eq"><math display="block"><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≤</mo><msub><mi>s</mi><mi>i</mi></msub><mspace width="1.2em"/><mtext>for every port</mtext><mspace width="0.35em"/><mi>i</mi><mo>,</mo></mrow></math><span class="no">(2)</span></div>
+
+<div class="eq"><math display="block"><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≥</mo><msub><mi>d</mi><mi>j</mi></msub><mspace width="1.2em"/><mtext>for every city</mtext><mspace width="0.35em"/><mi>j</mi><mo>,</mo></mrow></math><span class="no">(3)</span></div>
+
+<div class="eq"><math display="block"><mrow><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≥</mo><mn>0</mn><mspace width="1.2em"/><mtext>for every</mtext><mspace width="0.35em"/><mi>i</mi><mspace width="0.35em"/><mtext>and</mtext><mspace width="0.35em"/><mi>j</mi><mo>.</mo></mrow></math><span class="no">(4)</span></div>
+
+<p>Constraint (2) keeps each port within its supply and constraint (3) gives each city at least its need. In our data total supply equals total demand (63,927 TEU), so (2) and (3) hold as equalities. The model is then in standard form: a linear objective, equality constraints and non-negative variables. When the totals differ, a dummy city or port with zero cost absorbs the difference [13].</p>
+<p>The base case has 4 × 10 = 40 variables and 14 constraints. One constraint is redundant, so a basic solution uses at most <i>m</i> + <i>n</i> − 1 = 13 routes. Supplies and demands are whole numbers, so the basic solutions are whole numbers too [13] and no container is split.</p>
+
+<h2><span class="n">3</span>Methods</h2>
+<h3><span class="n">3.1</span>Exact method: linear programming</h3>
+<p>We passed the model to the HiGHS dual simplex solver [8] through SciPy [14]. The simplex method moves from one corner point of the feasible region to a neighboring one with a lower cost until none remains. The final plan is the proven optimum. The MODI method of the course is the same idea carried out on the transportation table.</p>
+
+<h3><span class="n">3.2</span>Approximate methods: three starting rules</h3>
+<p>The three starting methods of the course build a feasible plan in one pass. North-West Corner fills the table from the top-left cell and never looks at costs. Least Cost always fills the cheapest remaining cell. Vogel’s Approximation Method (VAM) computes a penalty for each row and column, the difference between its two cheapest costs, and fills the cheapest cell in the line with the largest penalty [12]. None of the three guarantees an optimal plan.</p>
+
+<h3><span class="n">3.3</span>Approximate method: simulated annealing</h3>
+<p>Simulated annealing [10] improves a plan by random changes. It sometimes accepts a worse plan, which helps it leave a poor region early in the search. Our version starts from the North-West Corner plan. Each iteration picks two ports <i>i</i>, <i>k</i> and two cities <i>j</i>, <i>l</i> at random and moves <i>q</i> containers around the square they form: routes (<i>i</i>, <i>j</i>) and (<i>k</i>, <i>l</i>) gain <i>q</i>, and routes (<i>i</i>, <i>l</i>) and (<i>k</i>, <i>j</i>) lose <i>q</i>. Row and column totals stay the same, so the plan remains feasible. The cost changes by</p>
+
+<div class="eq"><math display="block"><mrow><mi>Δ</mi><mo>=</mo><mi>q</mi><mo>(</mo><msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>c</mi><mrow><mi>k</mi><mi>l</mi></mrow></msub><mo>−</mo><msub><mi>c</mi><mrow><mi>i</mi><mi>l</mi></mrow></msub><mo>−</mo><msub><mi>c</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub><mo>)</mo><mo>.</mo></mrow></math><span class="no">(5)</span></div>
+
+<p>A move with Δ ≤ 0 is always accepted. A move with Δ &gt; 0 is accepted with probability exp(−Δ / <i>T</i>). The temperature <i>T</i> starts at one tenth of the average cost per route of the starting plan and is multiplied by a constant each iteration until it reaches 10<sup>−4</sup> of its starting value. We used 50,000 iterations and kept the best plan seen. Because the method is random, we ran it 30 times with different seeds on every case.</p>
+
+<h3><span class="n">3.4</span>Validation and test cases</h3>
+<p>We first ran the code on the three worked examples in the course slides. Our North-West Corner, Least Cost and VAM costs match every value printed there, and the exact solver returns the optimal costs given in the slides. The code also checks that every plan ships exactly the supply and the demand.</p>
+<p>We then solved four cases built from the same data. The base case uses the 10 largest cities. The small and large cases use the 5 and 20 largest. The Hajj week case adds the 1,673,230 pilgrims of Hajj 2025 [5] to the population of Makkah and divides the same weekly supply again.</p>
+<p>For each plan we report the gap, its cost above the optimum as a percentage of the optimum. Running times are medians of 20 repetitions, or of the 30 runs for simulated annealing, on one laptop.</p>
+
+<h2><span class="n">4</span>Results</h2>
+<h3><span class="n">4.1</span>The optimal plan</h3>
+<p>The optimal base plan costs 95.83 million SAR per week, or 1,499 SAR per container (Figure 1). It uses 13 routes. Dammam supplies Riyadh with 23,528 TEU, and this single route carries 44% of the total cost.</p>
+
+<figure>
+<img src="../figures/fig_map_base.png" alt="Map of the optimal plan" style="width:90%;margin:0 auto">
+<figcaption><b>Figure 1:</b> Optimal weekly plan for the base case. Line width follows the number of containers on the route.</figcaption>
+</figure>
+
+<p>The western cities need more than the western ports hold. Jeddah, Makkah, Madinah and Taif need 27,432 TEU, and the Jeddah and King Abdullah ports hold 24,949. The optimal plan therefore sends 2,483 TEU from Dammam to Madinah over 1,243 km. Dammam also serves Khamis Mushait, although the Jeddah port is closer to it, because nearer cities use up the Jeddah supply.</p>
+
+<h3><span class="n">4.2</span>Solution quality</h3>
+<p>Table 3 and Figure 2 compare the approximate methods with the optimum. North-West Corner was 66% to 149% above the optimum in every case. Least Cost matched the optimum in the base and small cases. It was 3 SAR above it in the Hajj week and 0.63% above it with 20 cities.</p>
+
+<table style="font-size:7.7pt">
+<caption><b>Table 3:</b> Optimal weekly cost and gap of each approximate method (%). SA columns cover 30 runs; the last column counts runs that reached the optimum.</caption>
+<thead><tr><th>Case</th><th>Optimum<br>(M SAR)</th><th>NWC</th><th>Least<br>Cost</th><th>VAM</th><th>SA<br>mean</th><th>SA<br>worst</th><th>SA<br>opt.</th></tr></thead>
+<tbody>
+<tr><td>Base (4 × 10)</td><td>95.83</td><td>111.1</td><td class="best">0.00</td><td>4.02</td><td class="best">0.000</td><td class="best">0.000</td><td>30</td></tr>
+<tr><td>Small (4 × 5)</td><td>84.14</td><td>66.3</td><td class="best">0.00</td><td class="best">0.00</td><td class="best">0.000</td><td class="best">0.000</td><td>30</td></tr>
+<tr><td>Large (4 × 20)</td><td>97.01</td><td>148.5</td><td>0.63</td><td>3.81</td><td>0.004</td><td>0.042</td><td>7</td></tr>
+<tr><td>Hajj week (4 × 10)</td><td>102.70</td><td>98.6</td><td class="best">0.00</td><td>6.08</td><td class="best">0.000</td><td class="best">0.000</td><td>30</td></tr>
+</tbody>
+</table>
+
+<p>VAM was worse than Least Cost in three of the four cases. In the base case it was 4.0% above the optimum, which is 3.85 million SAR per week. Its plan sends all King Abdullah Port containers to Tabuk and part of the Jeddah supply to Khamis Mushait. Dammam must then cover all of Madinah’s need, 4,796 TEU, instead of 2,483.</p>
+
+<figure>
+<img src="../figures/fig_gap.png" alt="Gap by method and case">
+<figcaption><b>Figure 2:</b> Cost above the optimum for each approximate method. The vertical axis is logarithmic; 0 marks a gap below 0.0005%.</figcaption>
+</figure>
+
+<p>Simulated annealing reached the optimum in all 30 runs of the three cases with 5 or 10 cities. With 20 cities it reached the optimum in 7 runs. Its mean gap was 0.004% and its worst run was 0.042% above the optimum, about 41,000 SAR per week.</p>
+
+<h3><span class="n">4.3</span>Running time</h3>
+<p>All methods finished in a fraction of a second (Table 4). The three starting rules took less than one millisecond. The exact solver took about 1.5 ms. Simulated annealing took about 150 ms for 50,000 iterations, about 100 times longer than the exact solver. Its time depends on the number of iterations and stayed the same from 5 to 20 cities.</p>
+
+<table>
+<caption><b>Table 4:</b> Median running time in milliseconds.</caption>
+<thead><tr><th>Method</th><th>Small</th><th>Base</th><th>Large</th></tr></thead>
+<tbody>
+<tr><td>North-West Corner</td><td>0.005</td><td>0.007</td><td>0.011</td></tr>
+<tr><td>Least Cost</td><td>0.011</td><td>0.018</td><td>0.034</td></tr>
+<tr><td>VAM</td><td>0.084</td><td>0.221</td><td>0.680</td></tr>
+<tr><td>Exact (linear programming)</td><td>1.26</td><td>1.41</td><td>1.55</td></tr>
+<tr><td>Simulated annealing</td><td>151</td><td>151</td><td>155</td></tr>
+</tbody>
+</table>
+
+<h3><span class="n">4.4</span>Stability of simulated annealing</h3>
+<p>The result of simulated annealing depends on its iteration budget (Figure 3). With 1,000 iterations the mean gap on the base case was 3.2% and the worst of 30 runs was 18.6% above the optimum. With 3,000 iterations the mean fell to 0.2%. From 30,000 iterations every run reached the optimum.</p>
+
+<figure>
+<img src="../figures/fig_sa_budget.png" alt="SA gap against iterations" style="width:90%;margin:0 auto">
+<figcaption><b>Figure 3:</b> Gap of simulated annealing on the base case against the number of iterations, 30 runs per point.</figcaption>
+</figure>
+
+<h3><span class="n">4.5</span>Hajj week</h3>
+<p>Adding the pilgrims raises Makkah’s need from 8,106 to 12,664 TEU. Because the weekly supply is fixed, the need of every other city falls by about 8%. The optimal cost rises by 7.2% to 102.70 million SAR. The Jeddah port now sends 11,358 TEU to Makkah and none to Madinah. Dammam covers all of Madinah’s need and sends 1,058 TEU to Taif over 1,213 km. The ranking of the methods did not change.</p>
+
+<h2><span class="n">5</span>Discussion</h2>
+<h3><span class="n">5.1</span>When each method is preferable</h3>
+<p>For this linear model the exact method is the right choice. It returned the proven optimum in under 2 ms in every case and needs no tuning. No approximate method was both faster and equally reliable.</p>
+<p>The starting rules are useful when a plan is needed by hand or as a first step for MODI. On our data Least Cost was the best of the three. Its plan was within 0.63% of the optimum and took a few hundredths of a millisecond. North-West Corner should not be used as a final plan, because it ignores costs.</p>
+<p>Simulated annealing gave no advantage here. It was slower than the exact solver, it needed enough iterations, and it did not always reach the optimum with 20 cities. Its strength is that a move only requires the change in cost. The same code would still work if the cost were not linear, for example with a fixed charge per route used [1], where linear programming alone no longer applies.</p>
+
+<h3><span class="n">5.2</span>Limitations</h3>
+<p>Demand in proportion to population is an assumption. Cities differ in income and industry, and we found no published count of containers by destination city. One rate per kilometer applies to all routes, and the rate comes from a commercial example. The model covers one average week, ignores the rail link from Dammam to Riyadh, and leaves port capacity out. The distances are fastest car routes, which may differ from truck routes.</p>
+
+<h2><span class="n">6</span>Conclusion and future improvements</h2>
+<p>We formulated the trucking of import containers from four Saudi ports to the largest cities as a transportation problem using published data. Linear programming gave the optimal plan, 95.83 million SAR per week for ten cities, in about 1.5 ms. Least Cost came within 0.63% in every case, VAM within 6.1%, and simulated annealing within 0.05% at about 100 times the running time.</p>
+<p>Three improvements would make the study more realistic. The first is a fixed charge per route or per truck, which would make the problem hard for exact methods and give simulated annealing a fair test. The second is the rail link through Riyadh Dry Port as a transshipment node. The third is a demand estimate based on trade data by region.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>[1] A. N. Balaji, J. Mukund Nilakantan, I. Nielsen, N. Jawahar, and S. G. Ponnambalam. 2019. Solving fixed charge transportation problem with truck load constraint using metaheuristics. <i>Annals of Operations Research</i> 273, 1–2 (2019), 207–236. https://doi.org/10.1007/s10479-017-2692-z</li>
+<li>[2] BAFCO International. 2026. Web article on freight forwarding costs in Saudi Arabia (16 July 2026). https://www.bafcointl.com/freight-forwarding-cost-saudi-arabia</li>
+<li>[3] City Population. 2022. Saudi Arabia: cities, 2022 census figures of the General Authority for Statistics. https://www.citypopulation.de/en/saudiarabia/cities/</li>
+<li>[4] George B. Dantzig. 1951. Application of the simplex method to a transportation problem. In <i>Activity Analysis of Production and Allocation</i>, T. C. Koopmans (Ed.). John Wiley &amp; Sons, New York, 359–373.</li>
+<li>[5] General Authority for Statistics. 2025. Hajj Statistics Publication 2025. https://www.stats.gov.sa/documents/d/guest/hajj-statistics-publication-2025en-1-pdf</li>
+<li>[6] General Authority for Statistics. 2026. Maritime Transport Statistics 2025, Table 4-3. https://www.stats.gov.sa/en/statistics-tabs/-/categories/124924</li>
+<li>[7] Frank L. Hitchcock. 1941. The distribution of a product from several sources to numerous localities. <i>Journal of Mathematics and Physics</i> 20, 1–4 (1941), 224–230. https://doi.org/10.1002/sapm1941201224</li>
+<li>[8] Q. Huangfu and J. A. J. Hall. 2018. Parallelizing the dual revised simplex method. <i>Mathematical Programming Computation</i> 10, 1 (2018), 119–142. https://doi.org/10.1007/s12532-017-0130-5</li>
+<li>[9] Kenan Karagul and Yusuf Sahin. 2020. A novel approximation method to obtain initial basic feasible solution of transportation problem. <i>Journal of King Saud University – Engineering Sciences</i> 32, 3 (2020), 211–218. https://doi.org/10.1016/j.jksues.2019.03.003</li>
+<li>[10] S. Kirkpatrick, C. D. Gelatt Jr., and M. P. Vecchi. 1983. Optimization by simulated annealing. <i>Science</i> 220, 4598 (1983), 671–680. https://doi.org/10.1126/science.220.4598.671</li>
+<li>[11] Project OSRM. 2026. Open Source Routing Machine, demo server on OpenStreetMap data, accessed 13 December 2026. https://router.project-osrm.org</li>
+<li>[12] Nyles V. Reinfeld and William R. Vogel. 1958. <i>Mathematical Programming</i>. Prentice-Hall, Englewood Cliffs, NJ.</li>
+<li>[13] Hamdy A. Taha. 2017. <i>Operations Research: An Introduction</i> (10th ed.). Pearson.</li>
+<li>[14] Pauli Virtanen, Ralf Gommers, Travis E. Oliphant, et al. 2020. SciPy 1.0: fundamental algorithms for scientific computing in Python. <i>Nature Methods</i> 17, 3 (2020), 261–272. https://doi.org/10.1038/s41592-019-0686-2</li>
+</ol>
+
+<h2><span class="n">A</span>Code and reproducibility</h2>
+<p>The code is in Python with NumPy, SciPy and Matplotlib. <code>transport.py</code> holds the five methods, <code>test_course_examples.py</code> checks them against the course slides, <code>experiments.py</code> builds the four cases from <code>data/</code> and writes <code>results/</code>, and <code>figures.py</code> draws the figures. Simulated annealing used seeds 0 to 29.</p>
+
+</div>
+</body>
+</html>

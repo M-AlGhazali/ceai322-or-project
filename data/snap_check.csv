@@ -1,0 +1,47 @@
+kind,name,lat,lon,moved_to_road_m
+hub,Jeddah Islamic Port,21.467,39.174,31
+hub,King Abdulaziz Port Dammam,26.472,50.193,1
+hub,Riyadh Dry Port,24.648,46.754,17
+hub,King Abdullah Port (KAEC),22.523,39.095,388
+hub,Yanbu Commercial Port,24.085,38.056,2
+hub,Jubail Commercial Port,27.017,49.67,58
+city,Riyadh,24.6383,46.715,0
+city,Jeddah,21.5292,39.1611,0
+city,Makkah,21.4225,39.8261,235
+city,Madinah,24.47,39.61,17
+city,Dammam,26.4333,50.1,4
+city,Hofuf (Al-Hufuf and Al-Mubarraz),25.3608,49.5997,29
+city,Tabuk,28.3972,36.5789,4
+city,Buraydah,26.3333,43.9667,13
+city,Taif,21.2667,40.4167,0
+city,Khamis Mushait,18.3,42.7333,171
+city,Jubail,27.0,49.6667,2
+city,Hail,27.5167,41.6833,5
+city,Khobar,26.3,50.2167,16
+city,Hafar Al-Batin,28.4342,45.9636,4
+city,Najran,17.4917,44.1322,34
+city,Abha,18.2167,42.5,58
+city,Yanbu,24.0894,38.0619,4
+city,Al-Kharj,24.1483,47.305,1
+city,Ath-Thuqbah,26.2736,50.1919,11
+city,Sakaka,29.9697,40.2,8
+city,Arar,30.9833,41.0167,4
+city,Unaizah,26.084,43.994,26
+city,Jizan,16.8892,42.5611,33
+city,Al-Hawiyah,21.4411,40.4975,15
+city,Qurayyat,31.3167,37.3667,7
+city,Dhahran,26.2667,50.15,199
+city,Tarut,26.5667,50.0667,21
+city,Bisha,20.0,42.6,10
+city,Ar Rass,25.8667,43.5,8
+city,Muhayil,18.5464,42.0489,12
+city,Al-Bahah,20.0129,41.4677,1
+city,Sharurah,17.4833,47.1167,16
+city,Qatif,26.5685,50.0089,6
+city,Dawadmi,24.4942,44.3833,29
+city,Saihat,26.475,50.0417,3
+city,Ahad Rafidah,18.2044,42.8131,215
+city,Khafji,28.4211,48.4956,8
+city,Tabarjal,30.5,38.2167,8
+city,Wadi ad-Dawasir,20.4644,44.7872,37
+city,Rabigh,22.8,39.0333,9
