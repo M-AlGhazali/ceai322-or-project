@@ -52,6 +52,9 @@
   .refs { font-size: 7.6pt; line-height: 1.2; text-align: left; hyphens: none; padding-left: 0; margin: 0; list-style: none; }
   .refs li { margin-bottom: 0.7mm; padding-left: 6mm; text-indent: -6mm; overflow-wrap: anywhere; }
   code { font-family: Consolas, "Courier New", monospace; font-size: 8.1pt; }
+  .refpage { break-before: page; }
+  .refpage .refs { font-size: 8.6pt; line-height: 1.3; }
+  .refpage .refs li { margin-bottom: 1.6mm; padding-left: 7mm; text-indent: -7mm; }
 </style>
 </head>
 <body>
@@ -205,7 +208,7 @@
 </table>
 
 <figure>
-<img src="../figures/fig_map_base.png" alt="Map of the optimal plan" style="width:90%;margin:0 auto">
+<img src="../figures/fig_map_base.png" alt="Map of the optimal plan" style="width:84%;margin:0 auto">
 <figcaption>Figure 1: Optimal weekly plan for the base case. Line width follows the TEU on the route.</figcaption>
 </figure>
 
@@ -225,7 +228,7 @@
 </table>
 
 <figure>
-<img src="../figures/fig_gap.png" alt="Gap by method and case" style="width:84%;margin:0 auto">
+<img src="../figures/fig_gap.png" alt="Gap by method and case" style="width:70%;margin:0 auto">
 <figcaption>Figure 2: Optimality gap of each approximate method. 0 marks a gap below 0.0005%.</figcaption>
 </figure>
 
@@ -237,9 +240,9 @@
 <h3><span class="n">4.3</span>Running time and complexity</h3>
 <p>All methods finished in a fraction of a second (Table 6). Least Cost and VAM took less than one millisecond and the exact solver 2 to 4 ms. Simulated annealing took about 230 ms for 50,000 iterations, roughly 100 times longer than the exact solver.</p>
 
-<table>
-<caption>Table 6: Median running time in milliseconds, what the work of each method grows with, and whether repeated runs give the same plan.</caption>
-<thead><tr><th>Method</th><th>10<br>cities</th><th>20<br>cities</th><th style="text-align:left">Work<br>grows with</th><th>Same<br>each run</th></tr></thead>
+<table style="font-size:7.9pt">
+<caption>Table 6: Median running time (ms), what the work of each method grows with, and whether repeated runs give the same plan.</caption>
+<thead><tr><th>Method</th><th>10 cities</th><th>20 cities</th><th style="text-align:left">Grows with</th><th>Repeatable</th></tr></thead>
 <tbody>
 <tr><td>Linear programming</td><td>2.70</td><td>2.08</td><td style="text-align:left">Simplex steps</td><td>Yes</td></tr>
 <tr><td>Least Cost</td><td>0.019</td><td>0.038</td><td style="text-align:left"><i>mn</i> log(<i>mn</i>)</td><td>Yes</td></tr>
@@ -274,7 +277,10 @@
 <p>We formulated the trucking of import TEU from four Saudi ports to the largest cities as a transportation problem, using published data and two stated assumptions. Linear programming gave the optimal plan, 95.83 million SAR per week for ten cities, in a few milliseconds. Least Cost came within 0.63% in every case, VAM within 6.1%, and simulated annealing within 0.05% at roughly 100 times the running time.</p>
 <p>Three improvements would make the study more realistic. The first is a fixed charge per route or per truck, which would make the problem hard for exact methods and give simulated annealing a fair test. The second is the rail link through Riyadh Dry Port as a transshipment node. The third is a demand estimate based on trade data by region instead of population.</p>
 
-<h2 style="margin-top:3.8mm">References</h2>
+</div>
+
+<div class="refpage">
+<h2 class="plain">References</h2>
 <ol class="refs">
 <li>[1] A. N. Balaji, J. Mukund Nilakantan, I. Nielsen, N. Jawahar, and S. G. Ponnambalam. 2019. Solving fixed charge transportation problem with truck load constraint using metaheuristics. <i>Annals of Operations Research</i> 273, 1–2 (2019), 207–236. https://doi.org/10.1007/s10479-017-2692-z</li>
 <li>[2] BAFCO International. 2026. Web article on freight forwarding costs in Saudi Arabia (16 July 2026). https://www.bafcointl.com/freight-forwarding-cost-saudi-arabia</li>
@@ -291,10 +297,6 @@
 <li>[13] Hamdy A. Taha. 2017. <i>Operations Research: An Introduction</i> (10th ed.). Pearson.</li>
 <li>[14] Pauli Virtanen, Ralf Gommers, Travis E. Oliphant, et al. 2020. SciPy 1.0: fundamental algorithms for scientific computing in Python. <i>Nature Methods</i> 17, 3 (2020), 261–272. https://doi.org/10.1038/s41592-019-0686-2</li>
 </ol>
-
-<h2><span class="n">A</span>Code and reproducibility</h2>
-<p>The code is in Python with NumPy, SciPy and Matplotlib. <code>transport.py</code> holds the methods, <code>test_course_examples.py</code> checks them against the course slides, <code>experiments.py</code> builds the three cases from <code>data/</code> and writes <code>results/</code>, <code>check_results.py</code> recomputes the optimal costs from the data, and <code>figures.py</code> draws the figures. The settings of simulated annealing and its seeds are listed at the top of <code>experiments.py</code>.</p>
-
 </div>
 </body>
 </html>
