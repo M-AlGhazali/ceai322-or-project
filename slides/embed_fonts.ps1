@@ -1,8 +1,8 @@
 # Saves the presentation again with the Poppins font embedded, so the slides
 # look the same on a computer that does not have Poppins installed.
 # Run from the project folder (needs PowerPoint):  pwsh slides/embed_fonts.ps1
-$deck = Join-Path (Split-Path $PSScriptRoot -Parent) "CEAI322_Project_Slides.pptx"
-$copy = Join-Path $env:TEMP "CEAI322_Project_Slides_embedded.pptx"
+$deck = Join-Path (Split-Path $PSScriptRoot -Parent) "OR_CEAI322_Project_Slides.pptx"
+$copy = Join-Path $env:TEMP "OR_CEAI322_Project_Slides_embedded.pptx"
 if (Test-Path $copy) { Remove-Item $copy }
 $ppt = New-Object -ComObject PowerPoint.Application
 try {

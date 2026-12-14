@@ -1,5 +1,5 @@
 """
-CEAI 322 course project - builds the 10-slide presentation.
+CEAI 322 course project - builds the 9-slide presentation.
 
 Run from the project folder:  python slides/build_slides.py
 Needs python-pptx, Pillow, Matplotlib and the Poppins font.
@@ -30,7 +30,7 @@ PHOTOS = os.path.join(HERE, "photos")
 ASSETS = os.path.join(HERE, "assets")
 DATA = os.path.join(ROOT, "data")
 RES = os.path.join(ROOT, "results")
-OUT = os.path.join(ROOT, "CEAI322_Project_Slides.pptx")
+OUT = os.path.join(ROOT, "OR_CEAI322_Project_Slides.pptx")
 os.makedirs(ASSETS, exist_ok=True)
 
 sys.path.insert(0, ROOT)
@@ -151,32 +151,33 @@ def chart_map():
 
 
 def chart_gap():
-    """Cost above the best plan, case with 20 cities."""
+    """Cost above the best plan for the three approximate methods."""
     out = os.path.join(ASSETS, "chart_gap.png")
-    gaps = {r["method"]: float(r["gap_pct"])
-            for r in read(RES, "results.csv")
-            if r["scenario"].startswith("Large")}
-    order = [("North-West Corner", "#B9CBD4"), ("VAM", SKY_HEX),
-             ("Least Cost", BLUE_HEX), ("Simulated annealing", DARK_HEX)]
-    fig, ax = plt.subplots(figsize=(5.2, 2.9))
-    for y, (method, color) in zip(range(3, -1, -1), order):
-        gap = gaps[method]
-        ax.barh(y, gap, color=color, height=0.58, left=0.001)
-        label = f"{gap:.0f}%" if gap >= 10 else f"{gap:.1f}%" if gap >= 1 \
-            else f"{gap:.2f}%" if gap >= 0.01 else f"{gap:.3f}%"
-        ax.text(gap * 1.35, y, label, va="center", fontsize=11.5,
-                color=DARK_HEX, fontweight="semibold")
-    ax.set_yticks(range(3, -1, -1))
-    ax.set_yticklabels([m for m, _ in order], fontsize=11, color=DARK_HEX)
-    ax.set_xscale("log")
-    ax.set_xlim(0.001, 4000)
-    ax.set_xticks([0.001, 0.01, 0.1, 1, 10, 100])
-    ax.set_xticklabels(["0.001", "0.01", "0.1", "1", "10", "100"],
-                       fontsize=9)
-    ax.minorticks_off()
-    ax.set_xlabel("Cost above the best plan (%, log scale)", fontsize=9.5)
-    ax.spines["left"].set_visible(False)
-    ax.tick_params(axis="y", length=0)
+    results = read(RES, "results.csv")
+    cases = list(dict.fromkeys(r["case"] for r in results))
+    methods = [("VAM", SKY_HEX), ("Least Cost", BLUE_HEX),
+               ("Simulated annealing", DARK_HEX)]
+    fig, ax = plt.subplots(figsize=(5.2, 3.1))
+    width = 0.26
+    for k, (method, color) in enumerate(methods):
+        gaps = [float(r["gap_pct"]) for r in results
+                if r["method"] == method]
+        xs = [i + (k - 1) * width for i in range(len(cases))]
+        ax.bar(xs, gaps, width * 0.9, color=color, label=method)
+        for x, g in zip(xs, gaps):
+            label = "0" if g < 0.0005 else f"{g:.1f}" if g >= 1 \
+                else f"{g:.2f}" if g >= 0.01 else f"{g:.3f}"
+            ax.text(x, g + 0.15, label, ha="center", fontsize=10,
+                    color=DARK_HEX)
+    ax.set_ylim(0, 7.4)
+    ax.set_yticks([0, 2, 4, 6])
+    ax.set_xticks(range(len(cases)))
+    ax.set_xticklabels(["10 cities", "20 cities", "Hajj week"],
+                       fontsize=11, color=DARK_HEX)
+    ax.tick_params(axis="x", length=0)
+    ax.legend(fontsize=9.5, frameon=False, ncol=3, loc="upper center",
+              bbox_to_anchor=(0.5, 1.2), columnspacing=1.0,
+              handlelength=1.0, labelcolor=GREY_HEX)
     fig.savefig(out, transparent=True)
     plt.close(fig)
     return out
@@ -357,7 +358,8 @@ for k, (name, sid, part) in enumerate(team):
 # --------------------------------------------------------------------------
 
 s = new_slide(
-    "Saudi Arabia imported 3.33 million containers by sea in 2025. Dammam "
+    "Saudi Arabia imported 3.33 million TEU by sea in 2025. A TEU is the "
+    "standard unit for counting containers (one 20-foot container). Dammam "
     "received 58% and Jeddah 37%. Riyadh, the largest city, has no sea "
     "port: 431 km from Dammam port, 947 km from Jeddah port. A wrong "
     "assignment sends trucks across the country. We look for the plan "
@@ -374,7 +376,7 @@ text(s, LEFT, 4.05, 7.6, 0.8,
      "Which port should serve which city, so that one week of trucking "
      "costs the least?", size=16, spacing=1.15)
 divider(s, 5.3)
-stats = [("3.33 M", "import containers arrived by sea in 2025"),
+stats = [("3.33 M", "TEU (20-foot containers) imported by sea in 2025"),
          ("95%", "came through two ports: Dammam and Jeddah"),
          ("431 km", "from the nearest port to Riyadh, the largest city")]
 for k, (big, small) in enumerate(stats):
@@ -387,23 +389,25 @@ for k, (big, small) in enumerate(stats):
 # --------------------------------------------------------------------------
 
 s = new_slide(
-    "Supply: import containers per port from GASTAT 2025, divided by 52 "
-    "weeks. Demand: 2022 census population; each city gets its population "
-    "share of the weekly supply (our assumption). Distance: real driving "
-    "km from the OSRM router. Price: no official tariff exists, so we used "
-    "a forwarder's example of 3,000 to 5,000 SAR for Jeddah to Riyadh, "
-    "950 km, which gives 4.2 SAR per container-km. The price multiplies "
+    "Everything is published data except two things. Supply: import TEU "
+    "per port from GASTAT 2025, averaged over 52 weeks. Demand: 2022 "
+    "census population; each city gets its population share of the weekly "
+    "supply (assumption 1). Distance: real driving km from the OSRM "
+    "router. Price: no official tariff exists, so we used a forwarder's "
+    "example of 3,000 to 5,000 SAR for Jeddah to Riyadh, 950 km, which "
+    "gives 4.2 SAR per TEU per km (assumption 2). The price multiplies "
     "every route equally, so it changes the total cost but not the plan.")
-title(s, [("Real data ", DARK), ("behind the model", BLUE)])
+title(s, [("Real data, ", DARK), ("two assumptions", BLUE)])
 rows(s, [
-    ("Supply", "4 ports, 63,927 containers a week",
-     "GASTAT Maritime Transport Statistics 2025"),
+    ("Supply", "4 ports, 63,927 TEU a week",
+     "Published  ·  GASTAT Maritime Transport Statistics 2025"),
     ("Demand", "10 largest cities, by share of population",
-     "Census 2022  ·  the share rule is our assumption"),
+     "Assumption 1  ·  populations from the 2022 census"),
     ("Distance", "Real driving km from each port to each city",
-     "OpenStreetMap road router"),
-    ("Price", "4.2 SAR per container per km",
-     "Freight forwarder example, Jeddah to Riyadh  ·  our assumption"),
+     "Real roads  ·  OpenStreetMap road router"),
+    ("Price", "4.2 SAR per TEU per km",
+     "Assumption 2  ·  an estimate from a freight forwarder's example, "
+     "not an official price"),
 ], y=2.55, label_w=2.6, row_h=0.98)
 
 # --------------------------------------------------------------------------
@@ -411,9 +415,9 @@ rows(s, [
 # --------------------------------------------------------------------------
 
 s = new_slide(
-    "x_ij is the number of containers trucked from port i to city j in the "
-    "week. We minimize total cost. Each port ships no more than it has, "
-    "each city gets at least its need. Supply equals demand (63,927), so "
+    "x_ij is the number of TEU trucked from port i to city j in the week. "
+    "We minimize total cost. Each port ships no more than it has, each "
+    "city gets at least its need. Supply equals demand (63,927 TEU), so "
     "the constraints are equalities: standard form, no dummy needed. Base "
     "case: 4 ports x 10 cities = 40 variables, 14 constraints, at most 13 "
     "routes used (m + n - 1).")
@@ -422,16 +426,15 @@ rect(s, LEFT, 2.5, 5.9, 3.95, PALE, MSO_SHAPE.ROUNDED_RECTANGLE
      ).adjustments[0] = 0.06
 picture(s, formula_image(), LEFT + 0.35, 2.68, h=3.6)
 rows(s, [
-    ([("x", {}), (" ij", {"size": 12})],
-     "containers from port i to city j", None),
+    ([("x", {}), (" ij", {"size": 12})], "TEU from port i to city j", None),
     ([("c", {}), (" ij", {"size": 12})],
-     "cost per container: 4.2 SAR × km", None),
+     "cost per TEU: 4.2 SAR × road km", None),
     ([("s", {}), (" i", {"size": 12})], "weekly supply of port i", None),
     ([("d", {}), (" j", {"size": 12})], "weekly need of city j", None),
 ], y=2.5, x=7.4, w=RIGHT - 7.4, label_w=0.85, row_h=0.7, label_size=22)
 text(s, 7.4, 5.5, RIGHT - 7.4, 0.95, [
     [("Balanced: ", {"color": BLUE, "font": HEAD}),
-     ("supply = demand = 63,927", {"color": DARK})],
+     ("supply = demand = 63,927 TEU", {"color": DARK})],
     [("40 variables  ·  14 constraints", {})],
 ], size=15, after=4)
 
@@ -441,24 +444,26 @@ text(s, 7.4, 5.5, RIGHT - 7.4, 0.95, [
 
 s = new_slide(
     "Exact: linear programming with the HiGHS dual simplex solver in "
-    "SciPy; it returns the proven optimum. Approximate: the three starting "
-    "rules from the course build a plan in one pass. Simulated annealing "
-    "starts from North-West Corner and repeats a random move: pick two "
-    "ports and two cities, move q containers around the square. Row and "
-    "column totals stay the same, so the plan is always feasible. Worse "
-    "moves are accepted with probability exp(-increase / T) and T cools "
-    "down. 50,000 iterations, 30 runs with different seeds.")
-title(s, [("One exact method, ", DARK), ("four approximate", BLUE)])
+    "SciPy; we call it, we did not write it; it returns the proven "
+    "optimum. Approximate: Least Cost and VAM from the course build a "
+    "plan in one pass. Simulated annealing starts from a North-West "
+    "Corner plan (used only as its starting point) and repeats a random "
+    "move: pick two ports and two cities, move q TEU around the square. "
+    "Row and column totals stay the same, so the plan is always feasible. "
+    "Worse moves are accepted with probability exp(-increase / T) and T "
+    "cools down. 50,000 iterations, 30 runs with seeds 0 to 29. All "
+    "methods reproduce the worked examples in the course slides.")
+title(s, [("One exact method, ", DARK), ("three approximate", BLUE)])
 columns = [
     (DARK, "Exact", "Linear programming",
-     ["Simplex method (HiGHS in SciPy)", "Walks from corner to corner",
-      "Returns the proven best plan", "About 1.5 ms"]),
-    (BLUE, "Starting rules", "From our course",
-     ["North-West Corner", "Least Cost", "Vogel (VAM)",
-      "One pass each, under 1 ms"]),
+     ["Dual simplex (HiGHS in SciPy)", "Returns the proven best plan",
+      "A few milliseconds"]),
+    (BLUE, "Course rules", "Least Cost and Vogel (VAM)",
+     ["Build a plan in one pass", "No guarantee of the best plan",
+      "Under 1 ms"]),
     (SKY, "Random search", "Simulated annealing",
-     ["Starts from North-West Corner", "Swaps q containers on a square",
-      "50,000 steps, 30 runs"]),
+     ["Starts from a North-West plan",
+      "Moves q TEU around a square", "50,000 steps, 30 runs"]),
 ]
 for k, (color, head, sub, lines) in enumerate(columns):
     x = LEFT + k * 3.95
@@ -493,22 +498,23 @@ for r, row in enumerate([["+ q", "− q"], ["− q", "+ q"]]):
 s = new_slide(
     "The optimal plan costs 95.83 million SAR per week and uses 13 routes. "
     "Dammam to Riyadh alone is 44% of the cost. The western cities need "
-    "27,432 containers but the two western ports hold only 24,949, so "
-    "Dammam sends 2,483 to Madinah over 1,243 km. In a Hajj week Makkah's "
-    "need rises from 8,106 to 12,664 and the optimal cost rises by 7.2%. "
-    "On the map, line width follows the number of containers.")
+    "27,432 TEU but the two western ports hold only 24,949, so Dammam "
+    "sends 2,483 TEU to Madinah over 1,243 km. The Hajj week is a what-if "
+    "case, not measured demand: Makkah's need rises from 8,106 to 12,664 "
+    "TEU and the optimal cost rises by 7.2%. On the map, line width "
+    "follows the TEU on the route.")
 picture(s, chart_map(), 7.1, 1.75, w=5.35)
 title(s, [("The best weekly plan", DARK)])
 text(s, LEFT, 2.4, 6.3, 1.2, [
-    [("95.83 million SAR", {"color": BLUE, "font": BOLD,
-                            "size": 33})],
-    [("for 63,927 containers, about 1,499 SAR each", {"size": 14})],
+    [("95.83 million SAR", {"color": BLUE, "font": BOLD, "size": 33})],
+    [("for 63,927 TEU, about 1,499 SAR each", {"size": 14})],
 ], after=2)
 rows(s, [
     ("44%", "of the cost is one route: Dammam to Riyadh", None),
-    ("2,483", "containers go from Dammam to Madinah, 1,243 km",
+    ("2,483", "TEU go from Dammam to Madinah, 1,243 km",
      "The western ports hold less than the west needs"),
-    ("+7.2%", "cost in a Hajj week", "Makkah needs 56% more containers"),
+    ("+7.2%", "cost in the Hajj what-if week",
+     "Makkah needs 56% more TEU"),
 ], y=3.85, w=6.1, label_w=1.75, row_h=0.88, label_size=22, body_size=14)
 
 # --------------------------------------------------------------------------
@@ -516,24 +522,23 @@ rows(s, [
 # --------------------------------------------------------------------------
 
 s = new_slide(
-    "North-West Corner ignores costs: 66% to 149% above the best plan. "
-    "VAM: up to 6.1% above. Least Cost matched the best plan with 5 and 10 "
-    "cities and was 0.63% above with 20 cities, so it beat VAM on this "
-    "data. Simulated annealing reached the best plan in all 30 runs with 5 "
-    "and 10 cities; with 20 cities its mean gap was 0.004%. Time on the "
-    "20-city case: rules under 1 ms, exact solver 1.5 ms, simulated "
-    "annealing about 150 ms. The chart uses a log scale.")
+    "Linear programming is exact: gap 0 by definition, 2 to 4 ms. Least "
+    "Cost matched the best plan with 10 cities and was 0.63% above with "
+    "20 cities. VAM was 3.8% to 6.1% above, so Least Cost beat VAM in all "
+    "three cases. Simulated annealing reached the best plan in all 30 "
+    "runs with 10 cities; with 20 cities its mean gap was 0.004%. It "
+    "took about 230 ms, roughly 100 times longer than the exact solver. "
+    "Gap = 100 x (cost - best cost) / best cost.")
 title(s, [("How far from ", DARK), ("the best plan?", BLUE)])
 rows(s, [
-    ("66 – 149%", "North-West Corner",
-     "It never looks at the costs"),
-    ("0 – 6.1%", "Vogel (VAM)", "Across our four cases"),
-    ("0 – 0.63%", "Least Cost", "Best quick rule in 3 of our 4 cases"),
-    ("0 – 0.004%", "Simulated annealing", "Mean of 30 runs, 100× slower "
-     "than exact"),
+    ("0%", "Linear programming", "Exact: the proven best plan"),
+    ("0 – 0.63%", "Least Cost", "Better than VAM in all three cases"),
+    ("3.8 – 6.1%", "Vogel (VAM)", None),
+    ("0 – 0.004%", "Simulated annealing",
+     "Mean of 30 runs, about 100× slower"),
 ], y=2.5, w=6.3, label_w=2.75, row_h=0.9, label_size=22, body_size=15)
-text(s, 7.75, 2.5, 4.7, 0.35, "Case with 20 cities", size=13, color=DARK,
-     font=HEAD)
+text(s, 7.75, 2.5, 4.7, 0.35, "Cost above the best plan (%)", size=13,
+     color=DARK, font=HEAD)
 picture(s, chart_gap(), 7.6, 2.95, w=4.85)
 
 # --------------------------------------------------------------------------
@@ -541,13 +546,13 @@ picture(s, chart_gap(), 7.6, 2.95, w=4.85)
 # --------------------------------------------------------------------------
 
 s = new_slide(
+    "Linear programming, Least Cost and VAM give the same plan every run. "
     "Simulated annealing is random, so we ran it 30 times at each point. "
     "With 1,000 iterations the mean gap is 3.2% and the worst run is 18.6% "
     "above the best plan. With 3,000 iterations the mean is 0.2%. From "
     "30,000 iterations every run reaches the best plan. With 20 cities and "
     "50,000 iterations only 7 of 30 runs hit the exact optimum, but the "
-    "worst run is only 0.042% above it. The exact solver needs 1.4 ms on "
-    "the same case and is always optimal.")
+    "worst run is only 0.042% above it.")
 title(s, [("Simulated annealing needs ", DARK), ("enough steps", BLUE)])
 picture(s, chart_sa(), LEFT - 0.1, 2.75, w=5.3)
 rows(s, [
@@ -559,53 +564,46 @@ rows(s, [
      body_size=15)
 
 # --------------------------------------------------------------------------
-# 9  Conclusion
+# 9  Conclusion and thank you
 # --------------------------------------------------------------------------
 
 s = new_slide(
     "For a linear transportation problem the exact method is the right "
-    "choice: proven optimum in under 2 ms. Least Cost is the best quick "
-    "rule on our data, within 0.63%. Simulated annealing gets within 0.05% "
-    "but is slower and needs tuning; it becomes useful when the cost is "
-    "not linear, for example a fixed charge per route. Limits: demand by "
-    "population share, one price per km, no rail link, no port capacity. "
-    "Future work: fixed charge, the rail link through Riyadh Dry Port, and "
-    "demand from trade data.")
+    "choice: proven optimum in a few milliseconds. Least Cost is the best "
+    "quick rule on our data, within 0.63%. Simulated annealing gets within "
+    "0.05% but is slower and needs tuning; it becomes useful when the cost "
+    "is not linear, for example a fixed charge per route. Limits: demand "
+    "by population share and the 4.2 SAR price are assumptions, no rail "
+    "link, no port capacity. Future work: a fixed charge per route, the "
+    "rail link through Riyadh Dry Port, and demand from trade data. Then "
+    "thank the audience; each member answers questions on their own part.")
 title(s, [("Conclusion", DARK)])
 rows(s, [
-    ("Exact wins", "Proven best plan in under 2 ms, no tuning",
-     "On this linear model"),
+    ("Exact wins", "Proven best plan in a few milliseconds",
+     "No tuning, same answer every run"),
     ("Least Cost", "The best quick rule on our data",
-     "Within 0.63% of the best plan; VAM was up to 6.1% above"),
-    ("Annealing", "Within 0.05%, but 100× slower",
-     "Its move still works when costs are not linear"),
-    ("Next", "A fixed fee per route, the Riyadh rail link",
-     "And demand from real trade data"),
-], y=2.5, label_w=2.6, row_h=0.98)
-
-# --------------------------------------------------------------------------
-# 10  Thank you
-# --------------------------------------------------------------------------
-
-s = new_slide("Thank the audience and invite questions. Each member answers "
-              "questions about their own part.")
-text(s, LEFT, 1.75, RIGHT - LEFT, 1.0,
+     "Within 0.63%; VAM was 3.8 to 6.1% above"),
+    ("Annealing", "Within 0.05%, but about 100× slower",
+     "Useful when costs are not linear"),
+], y=2.5, w=5.75, label_w=1.95, row_h=1.2, label_size=18, body_size=13.5)
+rect(s, 7.0, 1.75, 0.014, 4.4, LINE)
+text(s, 7.4, 1.62, RIGHT - 7.4, 0.7,
      [[("Thank ", {"color": DARK}), ("you", {"color": BLUE})]],
-     size=46, font=BOLD)
-text(s, LEFT, 2.75, RIGHT - LEFT, 0.4, "Questions are welcome.", size=16)
-col_x = [LEFT, LEFT + 4.3, LEFT + 6.6]
+     size=30, font=HEAD)
+col_x = [7.4, 9.75, 10.75]
 for x, head in zip(col_x, ["Team member", "ID", "Part"]):
-    text(s, x, 3.6, 4.0, 0.3, head, size=11.5)
-divider(s, 3.95, color=DARK, weight=0.02)
+    text(s, x, 2.55, 2.3, 0.3, head, size=10.5)
+divider(s, 2.86, x=7.4, w=RIGHT - 7.4, color=DARK, weight=0.02)
 for k, (name, sid, part) in enumerate(team):
-    top = 3.97 + k * 0.62
+    top = 2.88 + k * 0.8
     if k:
-        divider(s, top)
-    text(s, col_x[0], top, 4.2, 0.62, name, size=17, color=DARK, font=HEAD,
+        divider(s, top, x=7.4, w=RIGHT - 7.4)
+    text(s, col_x[0], top, 2.3, 0.8, name, size=13, color=DARK, font=HEAD,
          anchor=MSO_ANCHOR.MIDDLE)
-    text(s, col_x[1], top, 2.2, 0.62, sid, size=15, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, col_x[2], top, RIGHT - col_x[2], 0.62, part, size=15, color=BLUE,
+    text(s, col_x[1], top, 0.95, 0.8, sid, size=11.5,
          anchor=MSO_ANCHOR.MIDDLE)
+    text(s, col_x[2], top, RIGHT - col_x[2], 0.8, part, size=11.5,
+         color=BLUE, anchor=MSO_ANCHOR.MIDDLE)
 
 prs.save(OUT)
 print("Saved", OUT, "with", len(prs.slides), "slides")

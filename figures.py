@@ -17,7 +17,7 @@ DATA = os.path.join(HERE, "data")
 RES = os.path.join(HERE, "results")
 FIG = os.path.join(HERE, "figures")
 
-NAVY, TEAL, GREY, ORANGE = "#1f4e79", "#2a9d8f", "#8a97a6", "#e07a3f"
+NAVY, TEAL, ORANGE = "#1f4e79", "#2a9d8f", "#e07a3f"
 HUB_COLORS = {"Dammam": NAVY, "Jeddah": TEAL, "Jubail": ORANGE,
               "KAEC": "#8e5ea2"}
 LABEL_SHIFT = {"Jeddah": (-2.3, -0.9), "Makkah": (-0.2, -1.0),
@@ -83,30 +83,27 @@ def fig_map(plan_file, out_name):
 
 
 def fig_gap():
-    """Gap to the optimum for each approximate method and scenario."""
+    """Gap to the optimum for each approximate method and case."""
     rows = read(RES, "results.csv")
-    scenarios = list(dict.fromkeys(r["scenario"] for r in rows))
-    methods = [("North-West Corner", GREY), ("VAM", ORANGE),
-               ("Least Cost", TEAL), ("Simulated annealing", NAVY)]
-    fig, ax = plt.subplots(figsize=(5.2, 2.7))
-    width = 0.2
+    cases = list(dict.fromkeys(r["case"] for r in rows))
+    methods = [("VAM", ORANGE), ("Least Cost", TEAL),
+               ("Simulated annealing", NAVY)]
+    fig, ax = plt.subplots(figsize=(5.2, 2.6))
+    width = 0.25
     for k, (method, color) in enumerate(methods):
         gaps = [float(r["gap_pct"]) for r in rows if r["method"] == method]
-        xs = [i + (k - 1.5) * width for i in range(len(scenarios))]
-        shown = [max(g, 0.001) for g in gaps]          # log axis needs > 0
-        ax.bar(xs, shown, width * 0.92, color=color, label=method)
-        for x, g, s in zip(xs, gaps, shown):
-            label = "0" if g < 0.0005 else f"{g:.0f}" if g >= 10 \
-                else f"{g:.1f}" if g >= 1 else f"{g:.2f}" if g >= 0.01 \
+        xs = [i + (k - 1) * width for i in range(len(cases))]
+        ax.bar(xs, gaps, width * 0.9, color=color, label=method)
+        for x, g in zip(xs, gaps):
+            label = "0" if g < 0.0005 else f"{g:.2f}" if g >= 0.01 \
                 else f"{g:.3f}"
-            ax.text(x, s * 1.25, label, ha="center", fontsize=6.3)
-    ax.set_yscale("log")
-    ax.set_ylim(0.001, 900)
+            ax.text(x, g + 0.12, label, ha="center", fontsize=7)
+    ax.set_ylim(0, 7.2)
     ax.set_ylabel("Cost above optimum (%)")
-    ax.set_xticks(range(len(scenarios)))
-    ax.set_xticklabels([s.replace(" (", "\n(") for s in scenarios])
-    ax.legend(fontsize=6.8, frameon=False, ncol=4, loc="upper center",
-              bbox_to_anchor=(0.5, 1.17), columnspacing=1.0,
+    ax.set_xticks(range(len(cases)))
+    ax.set_xticklabels([c.replace(" (", "\n(") for c in cases])
+    ax.legend(fontsize=7.5, frameon=False, ncol=3, loc="upper center",
+              bbox_to_anchor=(0.5, 1.2), columnspacing=1.2,
               handlelength=1.2)
     fig.savefig(os.path.join(FIG, "fig_gap.png"))
     plt.close(fig)
