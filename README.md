@@ -8,9 +8,9 @@ University of Jeddah, College of Computer Science and Engineering.
 | Team member | ID | Part |
 |---|---|---|
 | Khalid AlAmoudi | 2445931 | Problem and data |
-| Ali Karzon | 2445963 | Model and exact method |
-| Muhannad AlGhazali | 2445944 | Approximate methods and experiments |
-| Osama AlSaadi | 2445965 | Results and conclusion |
+| Muhannad AlGhazali | 2445944 | Model and exact method |
+| Osama AlSaadi | 2445965 | Approximate methods and experiments |
+| Ali Karzon | 2445963 | Results and conclusion |
 
 ## Methods and cases
 

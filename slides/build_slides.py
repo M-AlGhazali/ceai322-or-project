@@ -324,8 +324,8 @@ LOGO = make_logo()
 
 s = new_slide(
     "Introduce the team and who presents which part. Khalid: problem and "
-    "data. Ali: model and exact method. Muhannad: approximate methods and "
-    "experiments. Osama: results and conclusion.", logo_h=1.2, label=True)
+    "data. Muhannad: model and exact method. Osama: approximate methods and "
+    "experiments. Ali: results and conclusion.", logo_h=1.2, label=True)
 picture(s, three_sails([("container_yard.jpg", (0.75, 0.5)),
                         ("truck_a.jpg", (0.62, 0.5)),
                         ("blue_ship.jpg", (0.22, 0.6))], "title_sails.png"),
@@ -341,10 +341,10 @@ text(s, LEFT, 4.2, 6.8, 0.8,
      size=16, spacing=1.15)
 divider(s, 5.45)
 team = [("Khalid AlAmoudi", "2445931", "Problem and data"),
-        ("Ali Karzon", "2445963", "Model and exact method"),
-        ("Muhannad AlGhazali", "2445944",
+        ("Muhannad AlGhazali", "2445944", "Model and exact method"),
+        ("Osama AlSaadi", "2445965",
          "Approximate methods and experiments"),
-        ("Osama AlSaadi", "2445965", "Results and conclusion")]
+        ("Ali Karzon", "2445963", "Results and conclusion")]
 for k, (name, sid, part) in enumerate(team):
     x = LEFT + k * 2.92
     text(s, x, 5.65, 2.75, 1.1, [
