@@ -57,6 +57,8 @@
   .refpage .refs li { break-inside: avoid; }
   .refpage .refs { font-size: 8.6pt; line-height: 1.3; }
   .refpage .refs li { margin-bottom: 1.6mm; padding-left: 7mm; text-indent: -7mm; }
+  .tab td { vertical-align: top; line-height: 1.15; }
+  .tab td .q { display: block; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -191,20 +193,20 @@
 <h3><span class="n">4.1</span>The optimal plan</h3>
 <p>The optimal base plan costs 95.83 million SAR per week, or 1,499 SAR per TEU (Table 4, Figure 1). It uses 13 routes. Dammam supplies Riyadh with 23,528 TEU, and this single route carries 44% of the total cost.</p>
 
-<table>
-<caption>Table 4: Optimal weekly plan for the base case, in TEU from each port to each city. A dash means the route is not used.</caption>
+<table class="tab">
+<caption>Table 4: Optimal weekly plan for the base case, in the course layout. Each cell gives the cost per TEU in SAR (4.2 &times; road km, rounded); the bold number under it is the TEU sent on that route. Empty routes show the cost only.</caption>
 <thead><tr><th>City</th><th>Dammam</th><th>Jeddah</th><th>Jubail</th><th>KAEC</th><th>Need</th></tr></thead>
 <tbody>
-<tr><td>Riyadh</td><td>23,528</td><td>–</td><td>–</td><td>–</td><td>23,528</td></tr>
-<tr><td>Jeddah</td><td>–</td><td>12,616</td><td>–</td><td>–</td><td>12,616</td></tr>
-<tr><td>Makkah</td><td>–</td><td>8,106</td><td>–</td><td>–</td><td>8,106</td></tr>
-<tr><td>Madinah</td><td>2,483</td><td>1,007</td><td>–</td><td>1,306</td><td>4,796</td></tr>
-<tr><td>Dammam</td><td>4,710</td><td>–</td><td>–</td><td>–</td><td>4,710</td></tr>
-<tr><td>Hofuf</td><td>2,479</td><td>–</td><td>–</td><td>–</td><td>2,479</td></tr>
-<tr><td>Tabuk</td><td>158</td><td>–</td><td>1,861</td><td>–</td><td>2,019</td></tr>
-<tr><td>Buraydah</td><td>1,941</td><td>–</td><td>–</td><td>–</td><td>1,941</td></tr>
-<tr><td>Taif</td><td>–</td><td>1,914</td><td>–</td><td>–</td><td>1,914</td></tr>
-<tr><td>Khamis Mushait</td><td>1,818</td><td>–</td><td>–</td><td>–</td><td>1,818</td></tr>
+<tr><td>Riyadh</td><td>1,811<b class="q">23,528</b></td><td>3,976</td><td>1,940</td><td>4,384</td><td>23,528</td></tr>
+<tr><td>Jeddah</td><td>5,774</td><td>36<b class="q">12,616</b></td><td>5,903</td><td>546</td><td>12,616</td></tr>
+<tr><td>Makkah</td><td>5,441</td><td>341<b class="q">8,106</b></td><td>5,570</td><td>781</td><td>8,106</td></tr>
+<tr><td>Madinah</td><td>5,220<b class="q">2,483</b></td><td>1,739<b class="q">1,007</b></td><td>5,350</td><td>1,414<b class="q">1,306</b></td><td>4,796</td></tr>
+<tr><td>Dammam</td><td>66<b class="q">4,710</b></td><td>5,692</td><td>360</td><td>6,538</td><td>4,710</td></tr>
+<tr><td>Hofuf</td><td>682<b class="q">2,479</b></td><td>5,326</td><td>953</td><td>6,171</td><td>2,479</td></tr>
+<tr><td>Tabuk</td><td>7,403<b class="q">158</b></td><td>4,187</td><td>6,708<b class="q">1,861</b></td><td>3,694</td><td>2,019</td></tr>
+<tr><td>Buraydah</td><td>3,207<b class="q">1,941</b></td><td>3,800</td><td>3,336</td><td>3,475</td><td>1,941</td></tr>
+<tr><td>Taif</td><td>5,095</td><td>693<b class="q">1,914</b></td><td>5,224</td><td>1,134</td><td>1,914</td></tr>
+<tr><td>Khamis Mushait</td><td>5,637<b class="q">1,818</b></td><td>2,950</td><td>5,767</td><td>3,494</td><td>1,818</td></tr>
 <tr class="sep"><td>Supply</td><td>37,117</td><td>23,643</td><td>1,861</td><td>1,306</td><td>63,927</td></tr>
 </tbody>
 </table>
