@@ -45,6 +45,7 @@ temperature = start x 0.0001 (geometric cooling), 30 runs with seeds 0 to 29.
 | `check_results.py` | Recomputes the optimal costs and the supply and demand totals from the data |
 | `figures.py` | Draws the report figures in `figures/` |
 | `data/` | Ports (`hubs.csv`), cities, road distances, and the script that downloaded the distances |
+| `data/basemap/` | Borders and relief behind the report map, cut from [Natural Earth](https://www.naturalearthdata.com) (public domain) |
 | `results/` | Result tables, the optimal plan of each case, and the run log |
 | `report/report.html` | Source of the PDF report |
 | `slides/build_slides.py` | Builds the presentation (photos in `slides/photos/`, generated pictures in `slides/assets/`) |
