@@ -38,7 +38,7 @@ temperature = start x 0.0001 (geometric cooling), 30 runs with seeds 0 to 29.
 | File | What it is |
 |---|---|
 | `OR_CEAI322_Project_Report.pdf` | The report |
-| `OR_CEAI322_Project_Slides.pptx` | The presentation (9 slides, with speaker notes) |
+| `OR_CEAI322_Project_Slides.pptx` | The presentation (8 slides, with speaker notes) |
 | `transport.py` | The methods |
 | `test_course_examples.py` | Checks the methods on the three worked examples from the course slides |
 | `experiments.py` | Builds the three cases from `data/` and writes the tables in `results/` |
